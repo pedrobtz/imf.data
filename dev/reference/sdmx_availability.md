@@ -1204,13 +1204,13 @@ sdmx_availability("CPI", component_id = "COUNTRY")
 #> [1] "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/master/metadata-message/tools/schemas/2.0.0/sdmx-json-metadata-schema.json"
 #> 
 #> $meta$id
-#> [1] "IDREF6690"
+#> [1] "IDREF7875"
 #> 
 #> $meta$test
 #> [1] FALSE
 #> 
 #> $meta$prepared
-#> [1] "2026-12-06T07:42:22.561661033Z"
+#> [1] "2026-12-06T08:05:32.222468089Z"
 #> 
 #> $meta$contentLanguages
 #> $meta$contentLanguages[[1]]

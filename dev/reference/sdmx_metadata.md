@@ -53,14 +53,14 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[1]]$id
-#> [1] "MEFP"
+#> [1] "LCBLD"
 #> 
 #> $data$metadataSets[[1]]$name
-#> [1] "MEFP Macro-Financial Commitments"
+#> [1] "Central Bank Legislation Database (CBLD)"
 #> 
 #> $data$metadataSets[[1]]$names
 #> $data$metadataSets[[1]]$names$en
-#> [1] "MEFP Macro-Financial Commitments"
+#> [1] "Central Bank Legislation Database (CBLD)"
 #> 
 #> 
 #> $data$metadataSets[[1]]$version
@@ -84,14 +84,14 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[2]]$id
-#> [1] "LFSI"
+#> [1] "CID"
 #> 
 #> $data$metadataSets[[2]]$name
-#> [1] "Financial Soundness Indicators (FSIs)"
+#> [1] "Macroeconomic Climate Indicators Dashboard "
 #> 
 #> $data$metadataSets[[2]]$names
 #> $data$metadataSets[[2]]$names$en
-#> [1] "Financial Soundness Indicators (FSIs)"
+#> [1] "Macroeconomic Climate Indicators Dashboard "
 #> 
 #> 
 #> $data$metadataSets[[2]]$version
@@ -115,21 +115,21 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[3]]$id
-#> [1] "GTA_NIPO"
+#> [1] "SSBIG"
 #> 
 #> $data$metadataSets[[3]]$name
-#> [1] "New Industrial Policy Observatory (NIPO)"
+#> [1] "G20 Strong, Sustainable, Balanced, and Inclusive Growth (SSBIG) Dashboard"
 #> 
 #> $data$metadataSets[[3]]$names
 #> $data$metadataSets[[3]]$names$en
-#> [1] "New Industrial Policy Observatory (NIPO)"
+#> [1] "G20 Strong, Sustainable, Balanced, and Inclusive Growth (SSBIG) Dashboard"
 #> 
 #> 
 #> $data$metadataSets[[3]]$version
 #> [1] "1.0.0"
 #> 
 #> $data$metadataSets[[3]]$agencyID
-#> [1] "IMF"
+#> [1] "IMF.RES"
 #> 
 #> $data$metadataSets[[3]]$action
 #> [1] "Information"
@@ -146,21 +146,21 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[4]]$id
-#> [1] "LMFS"
+#> [1] "PORTWATCH"
 #> 
 #> $data$metadataSets[[4]]$name
-#> [1] "Monetary and Financial Statistics (MFS)"
+#> [1] "IMF PortWatch"
 #> 
 #> $data$metadataSets[[4]]$names
 #> $data$metadataSets[[4]]$names$en
-#> [1] "Monetary and Financial Statistics (MFS)"
+#> [1] "IMF PortWatch"
 #> 
 #> 
 #> $data$metadataSets[[4]]$version
 #> [1] "1.0.0"
 #> 
 #> $data$metadataSets[[4]]$agencyID
-#> [1] "IMF.STA"
+#> [1] "IMF"
 #> 
 #> $data$metadataSets[[4]]$action
 #> [1] "Information"
@@ -177,14 +177,14 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[5]]$id
-#> [1] "PORTWATCH"
+#> [1] "BiTS"
 #> 
 #> $data$metadataSets[[5]]$name
-#> [1] "IMF PortWatch"
+#> [1] "Bilateral Trade in Services Research Dataset (BiTS)"
 #> 
 #> $data$metadataSets[[5]]$names
 #> $data$metadataSets[[5]]$names$en
-#> [1] "IMF PortWatch"
+#> [1] "Bilateral Trade in Services Research Dataset (BiTS)"
 #> 
 #> 
 #> $data$metadataSets[[5]]$version
@@ -208,21 +208,21 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[6]]$id
-#> [1] "CBLD"
+#> [1] "LGFS"
 #> 
 #> $data$metadataSets[[6]]$name
-#> [1] "Central Bank Legislation Database (CBLD)"
+#> [1] "Government Finance Statistics (GFS)"
 #> 
 #> $data$metadataSets[[6]]$names
 #> $data$metadataSets[[6]]$names$en
-#> [1] "Central Bank Legislation Database (CBLD)"
+#> [1] "Government Finance Statistics (GFS)"
 #> 
 #> 
 #> $data$metadataSets[[6]]$version
 #> [1] "1.0.0"
 #> 
 #> $data$metadataSets[[6]]$agencyID
-#> [1] "IMF"
+#> [1] "IMF.STA"
 #> 
 #> $data$metadataSets[[6]]$action
 #> [1] "Information"
@@ -239,21 +239,21 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[7]]$id
-#> [1] "WBQPSD"
+#> [1] "LPCPS"
 #> 
 #> $data$metadataSets[[7]]$name
-#> [1] "WB Quarterly Public Sector Debt"
+#> [1] "Primary Commodity Prices (PCPS)"
 #> 
 #> $data$metadataSets[[7]]$names
 #> $data$metadataSets[[7]]$names$en
-#> [1] "WB Quarterly Public Sector Debt"
+#> [1] "Primary Commodity Prices (PCPS)"
 #> 
 #> 
 #> $data$metadataSets[[7]]$version
 #> [1] "1.0.0"
 #> 
 #> $data$metadataSets[[7]]$agencyID
-#> [1] "IMF"
+#> [1] "IMF.RES"
 #> 
 #> $data$metadataSets[[7]]$action
 #> [1] "Information"
@@ -270,21 +270,21 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[8]]$id
-#> [1] "WBQEDS"
+#> [1] "LFSI"
 #> 
 #> $data$metadataSets[[8]]$name
-#> [1] "WB Quarterly External Debt Statistics"
+#> [1] "Financial Soundness Indicators (FSIs)"
 #> 
 #> $data$metadataSets[[8]]$names
 #> $data$metadataSets[[8]]$names$en
-#> [1] "WB Quarterly External Debt Statistics"
+#> [1] "Financial Soundness Indicators (FSIs)"
 #> 
 #> 
 #> $data$metadataSets[[8]]$version
 #> [1] "1.0.0"
 #> 
 #> $data$metadataSets[[8]]$agencyID
-#> [1] "IMF"
+#> [1] "IMF.STA"
 #> 
 #> $data$metadataSets[[8]]$action
 #> [1] "Information"
@@ -301,14 +301,14 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[9]]$id
-#> [1] "GFA"
+#> [1] "GTA_NIPO"
 #> 
 #> $data$metadataSets[[9]]$name
-#> [1] "Global Fiscal Actions (GFA)"
+#> [1] "New Industrial Policy Observatory (NIPO)"
 #> 
 #> $data$metadataSets[[9]]$names
 #> $data$metadataSets[[9]]$names$en
-#> [1] "Global Fiscal Actions (GFA)"
+#> [1] "New Industrial Policy Observatory (NIPO)"
 #> 
 #> 
 #> $data$metadataSets[[9]]$version
@@ -332,21 +332,21 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[10]]$id
-#> [1] "LPCPS"
+#> [1] "LMFS"
 #> 
 #> $data$metadataSets[[10]]$name
-#> [1] "Primary Commodity Prices (PCPS)"
+#> [1] "Monetary and Financial Statistics (MFS)"
 #> 
 #> $data$metadataSets[[10]]$names
 #> $data$metadataSets[[10]]$names$en
-#> [1] "Primary Commodity Prices (PCPS)"
+#> [1] "Monetary and Financial Statistics (MFS)"
 #> 
 #> 
 #> $data$metadataSets[[10]]$version
 #> [1] "1.0.0"
 #> 
 #> $data$metadataSets[[10]]$agencyID
-#> [1] "IMF.RES"
+#> [1] "IMF.STA"
 #> 
 #> $data$metadataSets[[10]]$action
 #> [1] "Information"
@@ -363,14 +363,14 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[11]]$id
-#> [1] "ISFD"
+#> [1] "WBQPSD"
 #> 
 #> $data$metadataSets[[11]]$name
-#> [1] "International Stablecoin Flow Dataset (ISFD)"
+#> [1] "WB Quarterly Public Sector Debt"
 #> 
 #> $data$metadataSets[[11]]$names
 #> $data$metadataSets[[11]]$names$en
-#> [1] "International Stablecoin Flow Dataset (ISFD)"
+#> [1] "WB Quarterly Public Sector Debt"
 #> 
 #> 
 #> $data$metadataSets[[11]]$version
@@ -394,7 +394,7 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[12]]$id
-#> [1] "LCBLD"
+#> [1] "CBLD"
 #> 
 #> $data$metadataSets[[12]]$name
 #> [1] "Central Bank Legislation Database (CBLD)"
@@ -425,14 +425,14 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[13]]$id
-#> [1] "BiTS"
+#> [1] "GFA"
 #> 
 #> $data$metadataSets[[13]]$name
-#> [1] "Bilateral Trade in Services Research Dataset (BiTS)"
+#> [1] "Global Fiscal Actions (GFA)"
 #> 
 #> $data$metadataSets[[13]]$names
 #> $data$metadataSets[[13]]$names$en
-#> [1] "Bilateral Trade in Services Research Dataset (BiTS)"
+#> [1] "Global Fiscal Actions (GFA)"
 #> 
 #> 
 #> $data$metadataSets[[13]]$version
@@ -456,21 +456,21 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[14]]$id
-#> [1] "CID"
+#> [1] "MEFP"
 #> 
 #> $data$metadataSets[[14]]$name
-#> [1] "Macroeconomic Climate Indicators Dashboard "
+#> [1] "MEFP Macro-Financial Commitments"
 #> 
 #> $data$metadataSets[[14]]$names
 #> $data$metadataSets[[14]]$names$en
-#> [1] "Macroeconomic Climate Indicators Dashboard "
+#> [1] "MEFP Macro-Financial Commitments"
 #> 
 #> 
 #> $data$metadataSets[[14]]$version
 #> [1] "1.0.0"
 #> 
 #> $data$metadataSets[[14]]$agencyID
-#> [1] "IMF.STA"
+#> [1] "IMF"
 #> 
 #> $data$metadataSets[[14]]$action
 #> [1] "Information"
@@ -487,21 +487,21 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[15]]$id
-#> [1] "SSBIG"
+#> [1] "ISFD"
 #> 
 #> $data$metadataSets[[15]]$name
-#> [1] "G20 Strong, Sustainable, Balanced, and Inclusive Growth (SSBIG) Dashboard"
+#> [1] "International Stablecoin Flow Dataset (ISFD)"
 #> 
 #> $data$metadataSets[[15]]$names
 #> $data$metadataSets[[15]]$names$en
-#> [1] "G20 Strong, Sustainable, Balanced, and Inclusive Growth (SSBIG) Dashboard"
+#> [1] "International Stablecoin Flow Dataset (ISFD)"
 #> 
 #> 
 #> $data$metadataSets[[15]]$version
 #> [1] "1.0.0"
 #> 
 #> $data$metadataSets[[15]]$agencyID
-#> [1] "IMF.RES"
+#> [1] "IMF"
 #> 
 #> $data$metadataSets[[15]]$action
 #> [1] "Information"
@@ -518,21 +518,21 @@ sdmx_metadata(detail = "allstubs")
 #> list()
 #> 
 #> $data$metadataSets[[16]]$id
-#> [1] "LGFS"
+#> [1] "WBQEDS"
 #> 
 #> $data$metadataSets[[16]]$name
-#> [1] "Government Finance Statistics (GFS)"
+#> [1] "WB Quarterly External Debt Statistics"
 #> 
 #> $data$metadataSets[[16]]$names
 #> $data$metadataSets[[16]]$names$en
-#> [1] "Government Finance Statistics (GFS)"
+#> [1] "WB Quarterly External Debt Statistics"
 #> 
 #> 
 #> $data$metadataSets[[16]]$version
 #> [1] "1.0.0"
 #> 
 #> $data$metadataSets[[16]]$agencyID
-#> [1] "IMF.STA"
+#> [1] "IMF"
 #> 
 #> $data$metadataSets[[16]]$action
 #> [1] "Information"
@@ -551,13 +551,13 @@ sdmx_metadata(detail = "allstubs")
 #> [1] "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/master/metadata-message/tools/schemas/2.0.0/sdmx-json-metadata-schema.json"
 #> 
 #> $meta$id
-#> [1] "IDREF3047"
+#> [1] "IDREF9178"
 #> 
 #> $meta$test
 #> [1] FALSE
 #> 
 #> $meta$prepared
-#> [1] "2026-12-06T07:42:23.466596385Z"
+#> [1] "2026-12-06T08:05:33.020160878Z"
 #> 
 #> $meta$contentLanguages
 #> $meta$contentLanguages[[1]]

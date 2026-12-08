@@ -36,6 +36,9 @@ jobs:
     uses: pedrobtz/r-actions/.github/workflows/r-cmd-check.yml@v1
     with:
       profile: auto
+      # zuhttp from CRAN on macOS: PPM's arm64 binary does not load
+      # (pedrobtz/zuhttp#364). See tools/ci-binaries.R.
+      pre-install: Rscript tools/ci-binaries.R
       runners: >-
         [{"os": "macos-latest", "r": "release"},
          {"os": "windows-latest", "r": "release"},

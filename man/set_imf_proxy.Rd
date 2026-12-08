@@ -40,9 +40,19 @@ and \code{NO_PROXY} continue to work when no package-specific proxy is set.
 
 Requests go through \href{https://cran.r-project.org/package=zuhttp}{zuhttp},
 which supports \verb{http://} proxies with Basic authentication. HTTPS requests
-reach the API through the proxy's \code{CONNECT} tunnel; on macOS that needs
-macOS 14 or later.
+reach the API through the proxy's \code{CONNECT} tunnel.
 }
+\section{macOS}{
+
+On macOS, HTTPS through a proxy needs macOS 14 or later and a zuhttp built
+against the macOS 14 SDK or newer. CRAN's macOS binaries of zuhttp for
+Intel Macs, and for every Mac on R-oldrel, are built against an older SDK
+and refuse every request through a proxy, whatever the macOS version
+(\href{https://github.com/pedrobtz/zuhttp/issues/365}{zuhttp#365}). Installing
+zuhttp from source with a current Xcode avoids it. Without a proxy, and on
+Windows and Linux, this does not apply.
+}
+
 \examples{
 # Not run: requires a reachable proxy server. The example points at a
 # placeholder host, so executing it would route a real request through a

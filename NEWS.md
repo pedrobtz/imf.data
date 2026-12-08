@@ -8,9 +8,10 @@
   * `set_imf_proxy()` supports `http://` proxies with Basic authentication
     only. `auth = "digest"`, `"digest_ie"`, `"gssnegotiate"`, `"ntlm"` and
     `"any"` now raise an error, as do `https://` and `socks5://` proxy URLs.
-    On macOS, HTTPS through a proxy needs macOS 14 and a zuhttp built against
-    its SDK; CRAN's Intel and oldrel macOS binaries are not
-    ([zuhttp#365](https://github.com/pedrobtz/zuhttp/issues/365)).
+    On macOS, HTTPS through a proxy currently fails with CRAN's zuhttp
+    binaries for Intel Macs and for every Mac on R-oldrel; installing zuhttp
+    from source avoids it (see `?set_imf_proxy`,
+    [zuhttp#365](https://github.com/pedrobtz/zuhttp/issues/365)).
   * An HTTP error from the API is now a plain error carrying the API's
     message, not an `httr2_http_<status>` condition. Network failures raise
     zuhttp's classed conditions (`zu_error`).

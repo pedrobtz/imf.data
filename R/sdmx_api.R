@@ -346,8 +346,16 @@ proxy_summary <- function(proxy) {
 #'
 #' Requests go through [zuhttp](https://cran.r-project.org/package=zuhttp),
 #' which supports `http://` proxies with Basic authentication. HTTPS requests
-#' reach the API through the proxy's `CONNECT` tunnel; on macOS that needs
-#' macOS 14 or later.
+#' reach the API through the proxy's `CONNECT` tunnel.
+#'
+#' @section macOS:
+#' On macOS, HTTPS through a proxy needs macOS 14 or later and a zuhttp built
+#' against the macOS 14 SDK or newer. CRAN's macOS binaries of zuhttp for
+#' Intel Macs, and for every Mac on R-oldrel, are built against an older SDK
+#' and refuse every request through a proxy, whatever the macOS version
+#' ([zuhttp#365](https://github.com/pedrobtz/zuhttp/issues/365)). Installing
+#' zuhttp from source with a current Xcode avoids it. Without a proxy, and on
+#' Windows and Linux, this does not apply.
 #'
 #' @param url Proxy URL: an `http://` URL or a bare `host` or `host:port`.
 #' @param port Optional proxy port, used when `url` does not give one.

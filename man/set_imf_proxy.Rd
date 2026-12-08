@@ -16,26 +16,43 @@ set_imf_proxy(
 clear_imf_proxy()
 }
 \arguments{
-\item{url}{Proxy URL, including its scheme and hostname.}
+\item{url}{Proxy URL: an \verb{http://} URL or a bare \code{host} or \code{host:port}.}
 
-\item{port}{Optional proxy port.}
+\item{port}{Optional proxy port, used when \code{url} does not give one.}
 
 \item{username, password}{Optional proxy credentials. Supply both or neither.}
 
-\item{auth}{Proxy authentication method supported by \code{\link[httr2:req_proxy]{httr2::req_proxy()}}.}
+\item{auth}{Proxy authentication method. Only \code{"basic"} is supported; the
+other methods accepted before imf.data 0.3.0 raise an error.}
 }
 \value{
 A redacted summary of the previous proxy configuration, invisibly.
 }
 \description{
 Configure a proxy for all subsequent IMF API requests in the current R
-session. Credentials are kept in package-private session state, passed to
-\code{\link[httr2:req_proxy]{httr2::req_proxy()}}, and omitted from returned configuration summaries.
+session. Credentials are kept in package-private session state, sent to
+the proxy by the HTTP client, and omitted from returned configuration
+summaries.
 }
 \details{
 Standard proxy environment variables such as \code{HTTPS_PROXY}, \code{HTTP_PROXY},
 and \code{NO_PROXY} continue to work when no package-specific proxy is set.
+
+Requests go through \href{https://cran.r-project.org/package=zuhttp}{zuhttp},
+which supports \verb{http://} proxies with Basic authentication. HTTPS requests
+reach the API through the proxy's \code{CONNECT} tunnel.
 }
+\section{macOS}{
+
+On macOS, HTTPS through a proxy needs macOS 14 or later and a zuhttp built
+against the macOS 14 SDK or newer. CRAN's macOS binaries of zuhttp for
+Intel Macs, and for every Mac on R-oldrel, are built against an older SDK
+and refuse every request through a proxy, whatever the macOS version
+(\href{https://github.com/pedrobtz/zuhttp/issues/365}{zuhttp#365}). Installing
+zuhttp from source with a current Xcode avoids it. Without a proxy, and on
+Windows and Linux, this does not apply.
+}
+
 \examples{
 # Not run: requires a reachable proxy server. The example points at a
 # placeholder host, so executing it would route a real request through a

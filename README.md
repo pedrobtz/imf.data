@@ -91,9 +91,9 @@ See `vignette("getting-started")` for a complete workflow.
 
 ## Proxy configuration
 
-httr2 respects standard proxy environment variables such as
-`HTTPS_PROXY` and `NO_PROXY`. A proxy can also be configured
-specifically for `imf.data`:
+Requests respect standard proxy environment variables such as
+`HTTPS_PROXY` and `NO_PROXY`. An `http://` proxy with Basic
+authentication can also be configured specifically for `imf.data`:
 
 ``` r
 set_imf_proxy(

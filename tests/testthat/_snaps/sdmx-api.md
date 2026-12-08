@@ -1,3 +1,35 @@
+# unsupported proxy schemes and auth methods are refused
+
+    Code
+      set_imf_proxy("https://proxy.example.com")
+    Condition
+      Error:
+      ! Only http:// proxies are supported, not https://.
+
+---
+
+    Code
+      set_imf_proxy("socks5://proxy.example.com")
+    Condition
+      Error:
+      ! Only http:// proxies are supported, not socks5://.
+
+---
+
+    Code
+      set_imf_proxy("http://")
+    Condition
+      Error:
+      ! `url` must name the proxy host.
+
+---
+
+    Code
+      set_imf_proxy("http://proxy.example.com", auth = "ntlm")
+    Condition
+      Error:
+      ! Proxy authentication `auth = "ntlm"` is no longer supported; only "basic" is, since imf.data 0.3.0.
+
 # proxy configuration validates credentials and ports
 
     Code
@@ -77,6 +109,39 @@
     Condition
       Error:
       ! `include_history` must be TRUE or FALSE.
+
+# JSON responses must carry a JSON content type
+
+    Code
+      with_mock_api(reply("text/html"), sdmx_data("CPI"))
+    Condition
+      Error:
+      ! IMF API returned content type 'text/html', not JSON.
+
+---
+
+    Code
+      with_mock_api(reply("application/jsonp"), sdmx_data("CPI"))
+    Condition
+      Error:
+      ! IMF API returned content type 'application/jsonp', not JSON.
+
+---
+
+    Code
+      with_mock_api(reply("text/json"), sdmx_data("CPI"))
+    Condition
+      Error:
+      ! IMF API returned content type 'text/json', not JSON.
+
+---
+
+    Code
+      with_mock_api(function(req) zuhttp::zu_response(200L, body = "{}"), sdmx_data(
+        "CPI"))
+    Condition
+      Error:
+      ! IMF API returned content type '', not JSON.
 
 # raw client validation is informative
 

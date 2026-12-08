@@ -1,5 +1,31 @@
 # imf.data (development version)
 
+## Breaking changes
+
+* HTTP requests now go through [zuhttp](https://cran.r-project.org/package=zuhttp),
+  a minimal client on the system's own TLS stack, instead of httr2 (#32).
+  Results are unchanged; what differs is around the edges:
+  * `set_imf_proxy()` supports `http://` proxies with Basic authentication
+    only. `auth = "digest"`, `"digest_ie"`, `"gssnegotiate"`, `"ntlm"` and
+    `"any"` now raise an error, as do `https://` and `socks5://` proxy URLs.
+    On macOS, HTTPS through a proxy currently fails with CRAN's zuhttp
+    binaries for Intel Macs and for every Mac on R-oldrel; installing zuhttp
+    from source avoids it (see `?set_imf_proxy`,
+    [zuhttp#365](https://github.com/pedrobtz/zuhttp/issues/365)).
+  * An HTTP error from the API is now a plain error carrying the API's
+    message, not an `httr2_http_<status>` condition. Network failures raise
+    zuhttp's classed conditions (`zu_error`).
+  * The 60-second timeout is now per attempt, with 200 seconds for the whole
+    call across its three attempts.
+
+## Minor improvements
+
+* `set_imf_proxy()` percent-encodes the username and password, so
+  credentials containing `@`, `:`, `/` or `%` reach the proxy intact, and the
+  summary it returns no longer shows credentials embedded in `url` (#32).
+* JSON is parsed with zujson, which gives the same nested lists as jsonlite
+  did; the package no longer relies on jsonlite without declaring it (#32).
+
 # imf.data 0.2.0
 
 * This release migrates `imf.data` to the new IMF SDMX 3.0 API. This is a

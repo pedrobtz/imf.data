@@ -1,0 +1,39 @@
+# Test coverage with covr, via the reusable workflow in pedrobtz/r-actions.
+# Tests replay cassettes, so coverage needs no network; the live API is
+# called only by live-api-smoke.yaml.
+on:
+  # No `push:`: a pull request already checks its merge with main,
+  # and the schedule checks main (r-actions README, "Pushes to main").
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  schedule:
+    - cron: "47 5 * * 6"
+  workflow_dispatch:
+
+name: coverage
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+# The reusable workflow commits the rendered badge on a scheduled or
+# dispatched run of main, so it needs write access to contents; a called
+# workflow cannot request more than the caller grants. Pull requests compute
+# coverage and write the job summary, but skip the commit.
+permissions:
+  contents: write
+
+jobs:
+  coverage:
+    if: >-
+      github.event_name != 'pull_request'
+      || contains(github.event.pull_request.labels.*.name, 'full-ci')
+      || !(contains(github.event.pull_request.labels.*.name, 'ci:docs')
+        || contains(github.event.pull_request.labels.*.name, 'ci:minimal')
+        || contains(github.event.pull_request.labels.*.name, 'skip-ci:coverage'))
+    # Pinned to a commit, not to @v1: this is the one job that runs with a
+    # repository write token, and a tag is mutable. Update deliberately, with
+    # the tag it corresponds to.
+    uses: pedrobtz/r-actions/.github/workflows/coverage.yml@a238a7766e215a121f7cdc874390f9570aff275e # v1.53.0
+    permissions:
+      contents: write

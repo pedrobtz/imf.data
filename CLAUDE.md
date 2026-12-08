@@ -88,20 +88,32 @@ Two R files, collated in a fixed order (`Collate:` in `DESCRIPTION`):
 `R/sdmx_api.R` first, then `R/imf_api.R`.
 
 - **`R/sdmx_api.R`, the raw layer.** Argument validators
-  (`validate_scalar_character()`, `validate_choice()`, `validate_period()`,
-  `validate_rfc3339()`, `validate_filters()` and the proxy validators), the
+  (`validate_scalar_character()`, `validate_path_part()` for every
+  identifier that goes into the URL path, `validate_choice()`,
+  `validate_period()`, `validate_rfc3339()`, `validate_filters()` and the
+  proxy validators), the
   request builder `sdmx_request()` (URL and `Accept` header), the client
-  `sdmx_client()` and `sdmx_perform()`. `sdmx_client()` is built per call:
-  an `imf.data/<version>` user agent, 60 seconds per attempt and 200 for the
-  call, three attempts (`zu_retry()`), `check = FALSE`, `max_body = Inf`
-  (httr2 had no cap; zuhttp's default is 16 MiB) and the proxy from
-  `proxy_url()`. `sdmx_send()` is the one place a request is performed; it
-  turns a status of 400 or more into an error carrying the API's message.
+  `sdmx_client()` and `sdmx_perform()`. `sdmx_client()` is built per
+  attempt: an `imf.data/<version>` user agent, 60 seconds per attempt,
+  three attempts (`zu_retry()`, which retries 408, 429 and 5xx statuses and
+  connection, DNS, timeout and closed-connection errors), `check = FALSE`,
+  `max_body = Inf` (zuhttp's default is 16 MiB), `pool = NULL` (no
+  connection outlives the call) and the proxy from `proxy_url()`.
+  `sdmx_send()` is the one place a request is performed. It also retries
+  what zuhttp does not, a response cut off mid-headers or mid-body
+  (`sdmx_transient_errors`), within what is left of the call's 200 seconds,
+  sleeping through `sdmx_sleep()` so tests can replace it. It turns a status
+  of 400 or more into an error with the status and the API's message, cut at
+  `sdmx_error_chars`.
   `sdmx_perform()` returns `NULL` for HTTP 204 and refuses a JSON request
   whose response is not `application/json` or `application/*+json`.
-- **Proxy.** zuhttp takes one proxy URL. `proxy_url()` builds it from the
-  `set_imf_proxy()` arguments: credentials percent-encoded into the userinfo,
-  `port` appended only when the URL has none (curl's rule). zuhttp supports
+- **Proxy.** zuhttp takes one proxy URL. `parse_proxy_url()` splits and
+  checks `url` once, when it is set (host required, port 1 to 65535,
+  credentials percent-encoded); `format_proxy_url()` rebuilds it.
+  `proxy_url()` builds the URL zuhttp gets from the `set_imf_proxy()`
+  arguments: `username` and `password` percent-encoded into the userinfo,
+  replacing any in `url`, and `port` appended only when the URL has none.
+  zuhttp supports
   `http://` proxies with Basic authentication only, so the other `auth`
   methods and schemes are refused when set. CRAN's macOS binaries of zuhttp
   built on the 11 SDK refuse HTTPS through any proxy
@@ -125,9 +137,11 @@ Two R files, collated in a fixed order (`Collate:` in `DESCRIPTION`):
   in `tests/fixtures/` through a zuhttp mock transport
   (`tests/testthat/helper-cassette.R`). `cassette_record_mode()` returns
   `"none"` whenever `_R_CHECK_PACKAGE_NAME_` is set or
-  `_R_CHECK_CRAN_INCOMING_` is true, whatever `VCR_RECORD` says, and a test
-  asserts that an unmatched request fails with
-  `imf_data_cassette_unhandled`. `cran-comments.md` promises CRAN this.
+  `_R_CHECK_CRAN_INCOMING_` is true, whatever `VCR_RECORD` says.
+  `test-cassette.R` asserts that guard, each record mode (against a stand-in
+  for the network passed as `cassette_handler(live = )`), and that an
+  unmatched request fails with `imf_data_cassette_unhandled`.
+  `cran-comments.md` promises CRAN this.
 - **Cassettes are matched on method and URI only.** The URI is compared
   canonically (`cassette_key()`): percent-decoded, so vcr's `/%2B/%2A` and
   zuhttp's `/+/*` match, but with a literal `+` in a query read as a space,
@@ -152,14 +166,16 @@ Two R files, collated in a fixed order (`Collate:` in `DESCRIPTION`):
 
 ## Testing
 
-- `tests/testthat/test-sdmx-api.R` covers the raw layer and
-  `tests/testthat/test-imf-api.R` the tidy layer. Each HTTP test wraps its
+- `tests/testthat/test-sdmx-api.R` covers the raw layer,
+  `tests/testthat/test-imf-api.R` the tidy layer and
+  `tests/testthat/test-cassette.R` the cassette helper. Each HTTP test wraps its
   calls in `use_cassette("<name>", ...)` from `helper-cassette.R`, with the
   cassette at `tests/fixtures/<name>.yml`. vcr cannot intercept zuhttp; the
   helper reads vcr's format, including `raw_gzip` bodies.
 - `with_mock_api()` and `capture_request()` (same helper file) answer
   requests from a function, for error, retry and content-type paths and for
   asserting the request and client policy the transport receives.
+  `local_imf_proxy()` clears the proxy for one test and restores it after.
 - `helper-proxy.R` starts a scripted HTTP proxy in a separate R process; a
   test asserts the `CONNECT` line and the decoded Basic credentials it
   receives. It is skipped on CRAN and on macOS (zuhttp#365).
@@ -178,7 +194,8 @@ Two R files, collated in a fixed order (`Collate:` in `DESCRIPTION`):
   (quick on pull requests, full weekly on Saturday 05:17 UTC, on dispatch
   and under `full-ci`), with the shared runners plus Windows R-devel.
 - `coverage.yaml`: r-actions `coverage.yml`, pinned by commit (it holds a
-  write token), Saturday 05:47 UTC.
+  write token), Saturday 05:47 UTC, with `fail-under: 95` (97.8% at
+  0.3.0).
 - `cran-checks.yaml`: r-actions `cran-checks.yml` and `cran-accepted.yml`,
   daily.
 - `lint.yaml`: `lintr::lint_package()` with `LINTR_ERROR_ON_LINT=true`, so

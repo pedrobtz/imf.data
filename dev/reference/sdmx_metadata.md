@@ -551,13 +551,13 @@ sdmx_metadata(detail = "allstubs")
 #> [1] "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/master/metadata-message/tools/schemas/2.0.0/sdmx-json-metadata-schema.json"
 #> 
 #> $meta$id
-#> [1] "IDREF9178"
+#> [1] "IDREF4469"
 #> 
 #> $meta$test
 #> [1] FALSE
 #> 
 #> $meta$prepared
-#> [1] "2026-12-06T08:05:33.020160878Z"
+#> [1] "2026-12-08T10:58:15.160760728Z"
 #> 
 #> $meta$contentLanguages
 #> $meta$contentLanguages[[1]]

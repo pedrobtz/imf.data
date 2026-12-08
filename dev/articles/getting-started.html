@@ -190,10 +190,12 @@ available as text by setting <code>format = "xml"</code>.</p>
 <div class="section level2">
 <h2 id="configure-a-proxy">Configure a proxy<a class="anchor" aria-label="anchor" href="#configure-a-proxy"></a>
 </h2>
-<p>httr2 automatically respects standard environment variables such as
+<p>Requests automatically respect standard environment variables such as
 <code>HTTPS_PROXY</code>, <code>HTTP_PROXY</code>, and
 <code>NO_PROXY</code>. To configure a proxy only for
-<code>imf.data</code>, use:</p>
+<code>imf.data</code>, use the following. The proxy must be an
+<code>http://</code> proxy, with Basic authentication if it needs
+credentials.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/set_imf_proxy.html">set_imf_proxy</a></span><span class="op">(</span></span>
 <span>  <span class="st">"http://proxy.example.com"</span>,</span>

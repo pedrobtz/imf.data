@@ -138,9 +138,10 @@ available as text by setting `format = "xml"`.
 
 ## Configure a proxy
 
-httr2 automatically respects standard environment variables such as
+Requests automatically respect standard environment variables such as
 `HTTPS_PROXY`, `HTTP_PROXY`, and `NO_PROXY`. To configure a proxy only
-for `imf.data`, use:
+for `imf.data`, use the following. The proxy must be an `http://` proxy,
+with Basic authentication if it needs credentials.
 
 ``` r
 

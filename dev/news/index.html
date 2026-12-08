@@ -41,6 +41,21 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="imfdata-development-version">imf.data (development version)<a class="anchor" aria-label="anchor" href="#imfdata-development-version"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>HTTP requests now go through <a href="https://cran.r-project.org/package=zuhttp" class="external-link">zuhttp</a>, a minimal client on the system’s own TLS stack, instead of httr2 (<a href="https://github.com/pedrobtz/imf.data/issues/32" class="external-link">#32</a>). Results are unchanged; what differs is around the edges:
+<ul><li>
+<code><a href="../reference/set_imf_proxy.html">set_imf_proxy()</a></code> supports <code>http://</code> proxies with Basic authentication only. <code>auth = "digest"</code>, <code>"digest_ie"</code>, <code>"gssnegotiate"</code>, <code>"ntlm"</code> and <code>"any"</code> now raise an error, as do <code>https://</code> and <code>socks5://</code> proxy URLs. On macOS, HTTPS through a proxy currently fails with CRAN’s zuhttp binaries for Intel Macs and for every Mac on R-oldrel; installing zuhttp from source avoids it (see <code><a href="../reference/set_imf_proxy.html">?set_imf_proxy</a></code>, <a href="https://github.com/pedrobtz/zuhttp/issues/365" class="external-link">zuhttp#365</a>).</li>
+<li>An HTTP error from the API is now a plain error carrying the API’s message, not an <code>httr2_http_&lt;status&gt;</code> condition. Network failures raise zuhttp’s classed conditions (<code>zu_error</code>).</li>
+<li>The 60-second timeout is now per attempt, with 200 seconds for the whole call across its three attempts.</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-improvements-development-version">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/set_imf_proxy.html">set_imf_proxy()</a></code> percent-encodes the username and password, so credentials containing <code>@</code>, <code>:</code>, <code>/</code> or <code>%</code> reach the proxy intact, and the summary it returns no longer shows credentials embedded in <code>url</code> (<a href="https://github.com/pedrobtz/imf.data/issues/32" class="external-link">#32</a>).</li>
+<li>JSON is parsed with zujson, which gives the same nested lists as jsonlite did; the package no longer relies on jsonlite without declaring it (<a href="https://github.com/pedrobtz/imf.data/issues/32" class="external-link">#32</a>).</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="imfdata-020">imf.data 0.2.0<a class="anchor" aria-label="anchor" href="#imfdata-020"></a></h2><p class="text-muted">CRAN release: 2026-07-06</p>

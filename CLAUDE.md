@@ -41,15 +41,16 @@ tests are the contract.
 
 ## Current state
 
-On CRAN as 0.2.0 (published 2026-07-06). `main` is the development version,
-`0.2.0.9000`, heading for 0.3.0. Version 0.2.0
+0.3.0 was submitted to CRAN on 2026-12-08 (tag `0.3.0` on 29fe21a); 0.2.0,
+published 2026-07-06, is the version on CRAN until it is accepted. `main` is
+the development version, `0.3.0.9000`. Version 0.3.0 replaced httr2 with
+zuhttp. Version 0.2.0
 replaced the decommissioned IMF JSON API used by 0.1.x with SDMX 3.0, a
 breaking change; `vignettes/migration.Rmd` maps the old functions to the new
 ones.
 
-Gaps from the shared rules, as of 2026-11-11:
+Gaps from the shared rules, as of 2026-12-08:
 
-- No `cran-release.yaml`; the `.9000` bump was a hand-made pull request.
 - No `.agents/assurance.md`.
 - Errors are plain `stop(..., call. = FALSE)` and warnings plain `warning()`,
   with no condition classes. Tests pin the wording with snapshots instead of
@@ -196,6 +197,10 @@ Two R files, collated in a fixed order (`Collate:` in `DESCRIPTION`):
   0.3.0).
 - `cran-checks.yaml`: r-actions `cran-checks.yml` and `cran-accepted.yml`,
   daily.
+- `cran-release.yaml`: r-actions `cran-release.yml`, pinned by commit, on a
+  push that changes `CRAN-SUBMISSION` (`just cran-submitted`). It tags the
+  submitted commit with the bare version, creates the GitHub release and
+  opens the `post-release-<version>` bump pull request.
 - `lint.yaml`: `lintr::lint_package()` with `LINTR_ERROR_ON_LINT=true`, so
   any lint fails. `.lintr` allows lines up to 120 characters, CamelCase or
   snake_case names, and drops `return_linter`; `R/imf_api.R` turns off

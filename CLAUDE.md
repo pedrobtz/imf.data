@@ -54,8 +54,6 @@ Gaps from the shared rules, as of 2026-11-11:
 - Errors are plain `stop(..., call. = FALSE)` and warnings plain `warning()`,
   with no condition classes. Tests pin the wording with snapshots instead of
   asserting on classes.
-- `cran-comments.md` still lists a local macOS check as its test
-  environment, not CI legs.
 
 ## Versions and dependents
 

@@ -1,24 +1,29 @@
-## Resubmission
+## Submission
 
-This is a resubmission. We added the IMF URL to the Description field as
-requested by the CRAN reviewer.
+This is an update, 0.2.0 to 0.3.0. The package's HTTP client changes from
+httr2 to zuhttp, and JSON is parsed with zujson; both are on CRAN. Results
+are unchanged; NEWS.md lists the behaviour changes at the edges (proxy
+support, retries, error messages).
 
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes
 
-Checked locally on:
+`R CMD check --as-cran` on GitHub Actions:
 
-* macOS Tahoe 26.5, R 4.5.2
+* Ubuntu (latest), R release and R oldrel-1
+* R-devel in R-hub's `ubuntu-gcc16`, `ubuntu-clang` and `clang23` containers
+* macOS (latest), R release
+* Windows (latest), R release and R-devel
 
 ## Internet access
 
-HTTP integration tests replay committed `vcr` cassettes in `record = "none"`
-mode, which guarantees that package checks do not make network requests. A
-separate scheduled GitHub Actions workflow performs the live IMF API smoke test.
+The tests make no network requests. HTTP tests replay recorded responses
+committed under `tests/fixtures/`, through a mock transport, and any request
+without a recorded response is an error. Recording is switched off whenever
+`_R_CHECK_PACKAGE_NAME_` is set or `_R_CHECK_CRAN_INCOMING_` is true. A
+separate scheduled GitHub Actions workflow calls the live IMF API.
 
-## Breaking changes
+## Reverse dependencies
 
-Version 0.2.0 replaces the decommissioned IMF JSON API with the IMF SDMX 3.0
-API. It removes the legacy dataset object interface and introduces a tidy
-discovery and retrieval workflow. The package includes a migration vignette.
+There are no reverse dependencies on CRAN.

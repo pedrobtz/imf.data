@@ -1,0 +1,515 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.imf.org/external/sdmx/3.0/structure/dataflow/IMF.STA/CPI/+?references=datastructure
+  response:
+    status: 200
+    headers:
+      content-type: application/vnd.sdmx.structure+json;version=2.0.0
+      x-content-type-options: nosniff
+      x-xss-protection: '0'
+      cache-control: no-cache, no-store, max-age=0, must-revalidate
+      pragma: no-cache
+      expires: '0'
+      strict-transport-security: max-age=31536000 ; includeSubDomains
+      x-frame-options: DENY
+      server: istio-envoy
+    body:
+      string: '{"data":{"dataStructures":[{"annotations":[{"id":"origin","value":"INTEGRATION"},{"id":"isFinal"},{"id":"lastUpdatedAt","value":"2025-08-15T07:00:10.645291Z"}],"id":"DSD_CPI","name":"Consumer
+        Price Index (CPI)","names":{"en":"Consumer Price Index (CPI)"},"descriptions":{},"version":"5.0.0","agencyID":"IMF.STA","dataStructureComponents":{"attributeList":{"annotations":[],"id":"AttributeDescriptor","metadataAttributeUsages":[{"annotations":[],"metadataAttributeReference":"DOI","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"FULL_DESCRIPTION","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"AUTHOR","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"PUBLISHER","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"DEPARTMENT","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"CONTACT_POINT","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"TOPIC","attributeRelationship":{"dimensions":["INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"metadataAttributeReference":"TOPIC_DATASET","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"KEYWORDS","attributeRelationship":{"dimensions":["INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"metadataAttributeReference":"KEYWORDS_DATASET","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"LANGUAGE","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"PUBLICATION_DATE","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"UPDATE_DATE","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"METHODOLOGY","attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"metadataAttributeReference":"METHODOLOGY_NOTES","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"ACCESS_SHARING_LEVEL","attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"metadataAttributeReference":"ACCESS_SHARING_NOTES","attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"metadataAttributeReference":"SECURITY_CLASSIFICATION","attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"metadataAttributeReference":"SOURCE","attributeRelationship":{"observation":{}}},{"annotations":[],"metadataAttributeReference":"SHORT_SOURCE_CITATION","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"FULL_SOURCE_CITATION","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"LICENSE","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"SUGGESTED_CITATION","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"KEY_INDICATOR","attributeRelationship":{"dimensions":["INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"metadataAttributeReference":"SERIES_NAME","attributeRelationship":{"dimensions":["INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION"]}}],"attributes":[{"annotations":[],"id":"SCALE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).SCALE","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"id":"PRECISION","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).PRECISION","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"observation":{}}},{"annotations":[],"id":"DECIMALS_DISPLAYED","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).DECIMALS_DISPLAYED","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"id":"REPORTING_PERIOD_TYPE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).REPORTING_PERIOD_TYPE","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"id":"TRANSFORMATION","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).TRANSFORMATION","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"id":"UNIT","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).UNIT","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"id":"DERIVATION_TYPE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).DERIVATION_TYPE","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"observation":{}}},{"annotations":[],"id":"OVERLAP","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).OVERLAP","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"id":"REFERENCE_PERIOD","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).REFERENCE_PERIOD","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"observation":{}}},{"annotations":[],"id":"COMMON_REFERENCE_PERIOD","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF.STA:CS_MASTER(1.0+.0).COMMON_REFERENCE_PERIOD","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"id":"STATUS","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF.STA:CS_MASTER(1.0+.0).STATUS","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"observation":{}}},{"annotations":[],"id":"IFS_FLAG","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF.STA:CS_MASTER(1.0+.0).IFS_FLAG","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}}]},"dimensionList":{"annotations":[],"id":"DimensionDescriptor","dimensions":[{"annotations":[],"id":"COUNTRY","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).COUNTRY","position":0,"type":"Dimension","conceptRoles":[]},{"annotations":[],"id":"INDEX_TYPE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DOMAIN(1.0+.0).INDEX_TYPE","position":1,"type":"Dimension","conceptRoles":[]},{"annotations":[],"id":"COICOP_1999","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DOMAIN(1.0+.0).COICOP_1999","position":2,"type":"Dimension","conceptRoles":[]},{"annotations":[],"id":"TYPE_OF_TRANSFORMATION","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF.STA:CS_CPI(5.0+.0).TYPE_OF_TRANSFORMATION","position":3,"type":"Dimension","conceptRoles":[]},{"annotations":[],"id":"FREQUENCY","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).FREQ","position":4,"type":"Dimension","conceptRoles":["urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:SDMX_CONCEPT_ROLES(1.0).FREQ"]}],"timeDimensions":[{"annotations":[],"id":"TIME_PERIOD","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).TIME_PERIOD","localRepresentation":{"format":{"dataType":"ObservationalTimePeriod"}},"position":5,"type":"TimeDimension"}]},"groups":[{"annotations":[],"id":"GROUP_TYPE_OF_TRANSFORMATION","groupDimensions":["TYPE_OF_TRANSFORMATION"]},{"annotations":[],"id":"GROUP_INDEX_TYPE__COICOP_1999__TYPE_OF_TRANSFORMATION","groupDimensions":["INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION"]}],"measureList":{"annotations":[],"id":"MeasureDescriptor","measures":[{"annotations":[],"id":"OBS_VALUE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).OBS_VALUE","isMandatory":false,"conceptRoles":[]}]}},"metadata":"urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=IMF:MSD_REF_IMF_DATASET(2.0+.0)"}],"dataflows":[{"annotations":[{"id":"@IMF","title":"H_CPI_BY_COMPONENT","type":"DATAFLOW_PRESENTATION","value":"hierarchy=IMF.STA:H_CPI_BY_COMPONENT(1.0.0)","text":"presentation_title=Consumer
+        Price Index (CPI) by Component; presentation_description=The CPI is a measure
+        of the average change in prices of goods and services consumed by households
+        over a period of time. The data is presented in a table, with each country''s
+        CPI broken down by component. The components include food and beverages, housing,
+        transportation, apparel, recreation, education and communication, medical
+        care, and other goods and services.","texts":{"en":"presentation_title=Consumer
+        Price Index (CPI) by Component; presentation_description=The CPI is a measure
+        of the average change in prices of goods and services consumed by households
+        over a period of time. The data is presented in a table, with each country''s
+        CPI broken down by component. The components include food and beverages, housing,
+        transportation, apparel, recreation, education and communication, medical
+        care, and other goods and services."}},{"id":"@IMF","title":"","type":"DEFAULT_PRESENTATION
+        ","value":"default_download_attributes=default_download_attributes=COUNTRY,INDEX_TYPE,COICOP_1999,TYPE_OF_TRANSFORMATION,FREQUENCY,UNIT","text":null,"texts":{}},{"id":"dataEngineSettings","value":"{\"historySettingType\":\"FULL_HISTORY\"}"},{"id":"origin","value":"INTEGRATION"},{"id":"DataEngine","title":"timeseries_v2"},{"id":"isFinal"},{"id":"lastUpdatedAt","value":"2025-08-15T07:00:10.703769Z"}],"id":"CPI","name":"Consumer
+        Price Index (CPI)","names":{"en":"Consumer Price Index (CPI)"},"description":"The
+        Consumer Price Index (CPI) dataset includes the national consumer price indexes
+        by economy. In addition to the all items, headline index, detailed indexes
+        by Division (e.g. Food and Non-alcoholic beverages, Clothing, etc.), their
+        associated weights, and contributions to national annual inflation are published
+        where available. In addition to the national CPIs, the CPI dataset includes
+        the Harmonised Indices of Consumer Prices (HICPs) compiled by Eurostat for
+        Europe. Consumer price indexes measure the relative changes over time in the
+        prices of goods and services purchased by households, which households use
+        directly, or indirectly, to satisfy their own needs and wants.","descriptions":{"en":"The
+        Consumer Price Index (CPI) dataset includes the national consumer price indexes
+        by economy. In addition to the all items, headline index, detailed indexes
+        by Division (e.g. Food and Non-alcoholic beverages, Clothing, etc.), their
+        associated weights, and contributions to national annual inflation are published
+        where available. In addition to the national CPIs, the CPI dataset includes
+        the Harmonised Indices of Consumer Prices (HICPs) compiled by Eurostat for
+        Europe. Consumer price indexes measure the relative changes over time in the
+        prices of goods and services purchased by households, which households use
+        directly, or indirectly, to satisfy their own needs and wants."},"version":"5.0.0","agencyID":"IMF.STA","structure":"urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=IMF.STA:DSD_CPI(5.0+.0)"}]},"meta":{"schema":"https://raw.githubusercontent.com/sdmx-twg/sdmx-json/master/metadata-message/tools/schemas/2.0.0/sdmx-json-metadata-schema.json","id":"IDREF3123","test":false,"prepared":"2026-12-08T11:40:44.002545716Z","contentLanguages":["en"],"sender":{"id":"IMF"}}}'
+  recorded_at: 2026-12-08 12:40:44
+- request:
+    method: GET
+    uri: https://api.imf.org/external/sdmx/3.0/structure/datastructure/IMF.STA/DSD_CPI/5.0+.0?references=children
+  response:
+    status: 200
+    headers:
+      content-type: application/vnd.sdmx.structure+json;version=2.0.0
+      x-content-type-options: nosniff
+      x-xss-protection: '0'
+      cache-control: no-cache, no-store, max-age=0, must-revalidate
+      pragma: no-cache
+      expires: '0'
+      strict-transport-security: max-age=31536000 ; includeSubDomains
+      x-frame-options: DENY
+      server: istio-envoy
+    body:
+      string: '{"data":{"conceptSchemes":[{"annotations":[{"id":"origin","value":"INTEGRATION"},{"id":"isFinal"},{"id":"lastUpdatedAt","value":"2025-08-15T07:00:10.605238Z"}],"id":"CS_CPI","name":"Consumer
+        Price Index (CPI)","names":{"en":"Consumer Price Index (CPI)"},"descriptions":{},"version":"5.0.0","agencyID":"IMF.STA","concepts":[{"annotations":[],"id":"TYPE_OF_TRANSFORMATION","name":"Type
+        of Transformation","names":{"en":"Type of Transformation"},"description":"Represents
+        the specific calculations or computations applied to source data, along with
+        the standard unit used to express the resulting new data elements or indicators.
+        ","descriptions":{"en":"Represents the specific calculations or computations
+        applied to source data, along with the standard unit used to express the resulting
+        new data elements or indicators. "},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF.STA:CL_CPI_TYPE_OF_TRANSFORMATION(5.0+.0)"}}],"isPartial":false},{"annotations":[{"id":"dataEngineSettings","value":"{}"},{"id":"origin","value":"INTEGRATION"},{"id":"isFinal"},{"id":"lastUpdatedAt","value":"2025-03-27T20:36:46.569972Z"}],"id":"CS_MASTER_SYSTEM","name":"CS_MASTER_SYSTEM","names":{"en":"CS_MASTER_SYSTEM"},"descriptions":{},"version":"1.0.2","agencyID":"IMF","concepts":[{"annotations":[],"id":"FREQ","name":"Frequency","names":{"en":"Frequency","ar":"معدل
+        التواتر","es":"Frecuencia","fr":"Fréquence","ja":"頻度","pt":"Frequência","ru":"Периодичность","zh":"频率"},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_FREQ(1.0+.0)"}},{"annotations":[],"id":"SCALE","name":"Scale","names":{"en":"Scale","ar":"عدد
+        الخانات العشرية","es":"Escala","fr":"Échelle","ja":"尺度","pt":"Escala","ru":"Масштаб","zh":"规模"},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_UNIT_MULT(1.0+.0)"}},{"annotations":[],"id":"PRECISION","name":"Precision","names":{"en":"Precision","ar":"عدد
+        الخانات الصحيحة والعشرية","es":"Precisión","fr":"Précision","ja":"精度","pt":"Precisão","ru":"Точность","zh":"精度"},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_UNIT_MULT(1.0+.0)"}},{"annotations":[],"id":"DECIMALS_DISPLAYED","name":"Decimals
+        Displayed","names":{"en":"Decimals Displayed","ar":"الأعداد العشرية الموضحة","es":"Decimales
+        visibles","fr":"Décimales affichées","ja":"小数点表示","pt":"Decimais visíveis","ru":"Количество
+        отображаемых десятичных знаков","zh":"显示的小数位数"},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_DECIMALS(1.0+.0)"}},{"annotations":[],"id":"OBS_VALUE","name":"Observation
+        value","names":{"en":"Observation value","ar":"قيمة المشاهدات","es":"Valor
+        de observación","fr":"Valeur d’observation","ja":"観測値","pt":"Valor de observação","ru":"Значение
+        наблюдения","zh":"观测值"},"coreRepresentation":{"format":{"dataType":"Decimal"}}},{"annotations":[{"id":"indexed","title":"","type":"INDEX_CONCEPTS","value":"true","text":null,"texts":{}}],"id":"TIME_PERIOD","name":"Time
+        Period","names":{"en":"Time Period","ar":"الفترة الزمنية","es":"Período de
+        tiempo","fr":"Période couverte","ja":"期間","pt":"Período","ru":"Период времени","zh":"时间段"},"coreRepresentation":{"format":{"dataType":"ObservationalTimePeriod"}}}],"isPartial":false},{"annotations":[{"id":"origin","value":"INTEGRATION"},{"id":"isFinal"},{"id":"lastUpdatedAt","value":"2025-03-27T21:51:50.142609Z"}],"id":"CS_MASTER","name":"STA:
+        Master Concepts","names":{"en":"STA: Master Concepts"},"description":"A standardized
+        set of concepts and definitions that classify and describe the data elements
+        used within STA.","descriptions":{"en":"A standardized set of concepts and
+        definitions that classify and describe the data elements used within STA."},"version":"1.0.0","agencyID":"IMF.STA","concepts":[{"annotations":[],"id":"STATUS","name":"Status","names":{"en":"Status"},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[],"id":"COMMON_REFERENCE_PERIOD","name":"Common
+        Reference Period","names":{"en":"Common Reference Period"},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[],"id":"IFS_FLAG","name":"IFS
+        flag","names":{"en":"IFS flag"},"description":"A key indicator flag is used
+        to identify and mark indicators that were part of the IFS data product. ","descriptions":{"en":"A
+        key indicator flag is used to identify and mark indicators that were part
+        of the IFS data product. "},"coreRepresentation":{"format":{"dataType":"Boolean"}}}],"isPartial":false},{"annotations":[{"id":"origin","value":"INTEGRATION"},{"id":"isFinal"},{"id":"lastUpdatedAt","value":"2025-03-27T20:36:09.933747Z"}],"id":"SDMX_CONCEPT_ROLES","name":"SDMX
+        Concept Scheme for Concept Roles","names":{"en":"SDMX Concept Scheme for Concept
+        Roles"},"description":"A concept role gives a particular context to a concept
+        for easy and systematic interpretation by machine processing and visualization
+        tools. For example, the concepts REPORTING_AREA and COUNTERPART_AREA are different
+        concepts but they are both geographical characteristics, therefore they can
+        be associated with the same concept role ID: “GEO”. This allows visualization
+        systems to interpret these concepts as geographical data in order to generate
+        maps. For any question, comment or correction, feel free to contact the SDMX
+        Statistical Working Group (SWG) at the following address: swg@sdmx.org.","descriptions":{"en":"A
+        concept role gives a particular context to a concept for easy and systematic
+        interpretation by machine processing and visualization tools. For example,
+        the concepts REPORTING_AREA and COUNTERPART_AREA are different concepts but
+        they are both geographical characteristics, therefore they can be associated
+        with the same concept role ID: “GEO”. This allows visualization systems to
+        interpret these concepts as geographical data in order to generate maps. For
+        any question, comment or correction, feel free to contact the SDMX Statistical
+        Working Group (SWG) at the following address: swg@sdmx.org."},"version":"1.0","agencyID":"SDMX","concepts":[{"annotations":[],"id":"GEO","name":"Geographical","names":{"en":"Geographical"},"description":"Geographic
+        area to which the measured statistical phenomenon relates.","descriptions":{"en":"Geographic
+        area to which the measured statistical phenomenon relates."},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[],"id":"FLAG","name":"Flag","names":{"en":"Flag"},"description":"Coded
+        attribute in a data set that represents qualitative information for the cell
+        or partial key (e.g. series) value.","descriptions":{"en":"Coded attribute
+        in a data set that represents qualitative information for the cell or partial
+        key (e.g. series) value."},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[],"id":"FREQ","name":"Frequency","names":{"en":"Frequency"},"description":"Time
+        interval at which the source data are collected.","descriptions":{"en":"Time
+        interval at which the source data are collected."},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[],"id":"ENTITY","name":"Entity","names":{"en":"Entity"},"description":"Describes
+        the subject of the data set (e.g. a country).","descriptions":{"en":"Describes
+        the subject of the data set (e.g. a country)."},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[],"id":"COMMENT","name":"Comment","names":{"en":"Comment"},"description":"Descriptive
+        text which can be attached to data or metadata.","descriptions":{"en":"Descriptive
+        text which can be attached to data or metadata."},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[],"id":"VARIABLE","name":"Variable","names":{"en":"Variable"},"description":"Characteristic
+        of a unit being observed that may assume more than one of a set of values
+        to which a numerical measure or a category from a classification can be assigned.","descriptions":{"en":"Characteristic
+        of a unit being observed that may assume more than one of a set of values
+        to which a numerical measure or a category from a classification can be assigned."},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[],"id":"OPERATION","name":"Statistical
+        operation","names":{"en":"Statistical operation"},"description":"Signifies
+        statistical operations have been done on the observations.","descriptions":{"en":"Signifies
+        statistical operations have been done on the observations."},"coreRepresentation":{"format":{"dataType":"String"}}}],"isPartial":false},{"annotations":[{"id":"origin","value":"INTEGRATION"},{"id":"isFinal"},{"id":"lastUpdatedAt","value":"2025-03-27T20:36:46.596896Z"}],"id":"CS_MASTER_DATA","name":"Master
+        Data Concepts","names":{"en":"Master Data Concepts"},"description":"Standardized
+        concepts and definitions for describing data elements across datasets, covering
+        cross-cutting data attributes such as temporal information, country, unit
+        of measure, transformation. ","descriptions":{"en":"Standardized concepts
+        and definitions for describing data elements across datasets, covering cross-cutting
+        data attributes such as temporal information, country, unit of measure, transformation.
+        "},"version":"1.0.0","agencyID":"IMF","concepts":[{"annotations":[],"id":"COMMENTS","name":"Comments","names":{"en":"Comments"},"description":"Additional
+        notes, explanations, or remarks regarding the data, methodology, or other
+        aspects of an observation.","descriptions":{"en":"Additional notes, explanations,
+        or remarks regarding the data, methodology, or other aspects of an observation."},"coreRepresentation":{"format":{"dataType":"String","isMultiLingual":true}}},{"annotations":[],"id":"OBS_STATUS","name":"Observation
+        Status","names":{"en":"Observation Status"},"description":"Indicates the status
+        of an observation within a dataset, such as whether it is a provisional value,
+        an estimated value, a final figure, or a value where a time series break occurs.
+        (Source: SDMX)","descriptions":{"en":"Indicates the status of an observation
+        within a dataset, such as whether it is a provisional value, an estimated
+        value, a final figure, or a value where a time series break occurs. (Source:
+        SDMX)"},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_OBS_STATUS(1.0+.0)"}},{"annotations":[],"id":"DERIVATION_TYPE","name":"Derivation
+        Type","names":{"en":"Derivation Type"},"description":"Identifies the specific
+        method used to derive a new data element or indicator from source data. ","descriptions":{"en":"Identifies
+        the specific method used to derive a new data element or indicator from source
+        data. "},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_DERIVATION_TYPE(1.0+.0)"}},{"annotations":[],"id":"OVERLAP","name":"IMF
+        Data Overlap","names":{"en":"IMF Data Overlap"},"description":"Indicates the
+        potential for overlap within IMF data.","descriptions":{"en":"Indicates the
+        potential for overlap within IMF data."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_OVERLAP(1.0+.0)"}},{"annotations":[],"id":"CONF_STATUS","name":"Confidentiality
+        Status","names":{"en":"Confidentiality Status"},"description":"This classification
+        provides information about the sensitivity and confidentiality status of the
+        data. (Source:SDMX)","descriptions":{"en":"This classification provides information
+        about the sensitivity and confidentiality status of the data. (Source:SDMX)"},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_CONF_STATUS(1.0+.0)"}},{"annotations":[],"id":"REPORTING_PERIOD_TYPE","name":"Reporting
+        Period Type","names":{"en":"Reporting Period Type"},"description":"It is used
+        to identify and distinguish between different types of time periods in economic
+        and financial reporting.  The specific start and end dates for a fiscal year
+        (FY) can vary depending on the country, organization, or industry. When reporting
+        data using this codelist, it is essential to specify the exact start and end
+        dates of the fiscal year being referenced.","descriptions":{"en":"It is used
+        to identify and distinguish between different types of time periods in economic
+        and financial reporting.  The specific start and end dates for a fiscal year
+        (FY) can vary depending on the country, organization, or industry. When reporting
+        data using this codelist, it is essential to specify the exact start and end
+        dates of the fiscal year being referenced."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_REPORTING_PERIOD_TYPE(1.0+.0)"}},{"annotations":[],"id":"REFERENCE_PERIOD","name":"Reference
+        Period","names":{"en":"Reference Period"},"description":"A time interval defined
+        by a start date and an end date, used to constrain and specify the timeframe
+        for reporting data. ","descriptions":{"en":"A time interval defined by a start
+        date and an end date, used to constrain and specify the timeframe for reporting
+        data. "},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[],"id":"BASE_YEAR","name":"Base
+        year","names":{"en":"Base year"},"description":"The reference year used for
+        comparison in the calculation of index numbers or other statistical measures.
+        Changes in values over time are typically expressed as percentage deviations
+        from the base year.","descriptions":{"en":"The reference year used for comparison
+        in the calculation of index numbers or other statistical measures. Changes
+        in values over time are typically expressed as percentage deviations from
+        the base year."},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[],"id":"CALENDAR_YEAR","name":"Calendar
+        year","names":{"en":"Calendar year"},"description":"A period of twelve consecutive
+        months starting on January 1st and ending on December 31st, as per the Gregorian
+        calendar.","descriptions":{"en":"A period of twelve consecutive months starting
+        on January 1st and ending on December 31st, as per the Gregorian calendar."},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[],"id":"FISCAL_YEAR","name":"Fiscal
+        year","names":{"en":"Fiscal year"},"description":"A twelve-month period used
+        by governments and businesses for accounting and financial reporting purposes.
+        The start and end dates of a fiscal year can vary depending on the organization
+        and country but often differ from the calendar year.","descriptions":{"en":"A
+        twelve-month period used by governments and businesses for accounting and
+        financial reporting purposes. The start and end dates of a fiscal year can
+        vary depending on the organization and country but often differ from the calendar
+        year."},"coreRepresentation":{"format":{"dataType":"String"}}},{"annotations":[{"id":"indexed","type":"INDEX_CONCEPTS","value":"true"}],"id":"COUNTRY","name":"Country","names":{"en":"Country"},"description":"The
+        country or region for which the data or statistics in a resource are collected
+        or reported.","descriptions":{"en":"The country or region for which the data
+        or statistics in a resource are collected or reported."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_COUNTRY(1.0+.0)"}},{"annotations":[],"id":"COUNTERPART_COUNTRY","name":"Counterpart
+        Country","names":{"en":"Counterpart Country"},"description":"The country or
+        region with which a transaction or interaction occurs in the context of international
+        statistics or data.","descriptions":{"en":"The country or region with which
+        a transaction or interaction occurs in the context of international statistics
+        or data."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_COUNTRY(1.0+.0)"}},{"annotations":[],"id":"UNIT","name":"Unit
+        of Measure","names":{"en":"Unit of Measure"},"description":"The standard unit
+        used to quantify a particular data element or indicator.I It encompasses various
+        units, including currency, physical units, percentages, and other standardized
+        measures.","descriptions":{"en":"The standard unit used to quantify a particular
+        data element or indicator.I It encompasses various units, including currency,
+        physical units, percentages, and other standardized measures."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_UNIT(2.0+.0)"}},{"annotations":[],"id":"CURRENCY","name":"Currency","names":{"en":"Currency"},"description":"Denominated
+        in Currency specifies the currency in which a financial instrument is valued
+        and settled.","descriptions":{"en":"Denominated in Currency specifies the
+        currency in which a financial instrument is valued and settled."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_CURRENCY(2.0+.0)"}},{"annotations":[],"id":"TRANSFORMATION","name":"Transformation","names":{"en":"Transformation"},"description":"Represents
+        a set of codes identifying the specific transformations or calculations applied
+        to source data to derive new data elements or indicators. A transformation
+        involves a computation with one or more input values (either base variables
+        obtained by observation or derived variables from prior transformations) that
+        results in a single output value (the value of a new derived variable).","descriptions":{"en":"Represents
+        a set of codes identifying the specific transformations or calculations applied
+        to source data to derive new data elements or indicators. A transformation
+        involves a computation with one or more input values (either base variables
+        obtained by observation or derived variables from prior transformations) that
+        results in a single output value (the value of a new derived variable)."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_TRANSFORMATION(2.0+.0)"}},{"annotations":[],"id":"S_ADJUSTMENT","name":"Seasonal
+        Adjustment","names":{"en":"Seasonal Adjustment"},"description":"Specific adjustment
+        for the time series (e.g. seasonally adjusted).","descriptions":{"en":"Specific
+        adjustment for the time series (e.g. seasonally adjusted)."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_S_ADJUSTMENT(1.0+.0)"}},{"annotations":[],"id":"GENDER","name":"Gender","names":{"en":"Gender"},"description":"Gender
+        identity refers to each person’s internal and individual experience of gender.
+        One''s gender identity can be the same or different from their sex assigned
+        at birth. (Source: UNECE 2023 Gender and salutation code lists)","descriptions":{"en":"Gender
+        identity refers to each person’s internal and individual experience of gender.
+        One''s gender identity can be the same or different from their sex assigned
+        at birth. (Source: UNECE 2023 Gender and salutation code lists)"},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_GENDER(1.0+.0)"}},{"annotations":[],"id":"SEX","name":"Sex","names":{"en":"Sex"},"description":"An
+        individual’s sex may be defined by one’s assigned sex at birth and/or one’s
+        biological attributes which includes a combination of hormones, chromosomes,
+        physiology, and anatomy. It  includes both binary options as well as X and
+        intersex. (Source: UNECE 2023 Gender and salutation code lists)","descriptions":{"en":"An
+        individual’s sex may be defined by one’s assigned sex at birth and/or one’s
+        biological attributes which includes a combination of hormones, chromosomes,
+        physiology, and anatomy. It  includes both binary options as well as X and
+        intersex. (Source: UNECE 2023 Gender and salutation code lists)"},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_SEX(1.0+.0)"}},{"annotations":[],"id":"CIVIL_STATUS","name":"Civil
+        (or Marital) Status","names":{"en":"Civil (or Marital) Status"},"description":"The
+        legal status of an individual regarding marriage, such as single, married,
+        widowed, or divorced.","descriptions":{"en":"The legal status of an individual
+        regarding marriage, such as single, married, widowed, or divorced."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_CIVIL_STATUS(1.0+.0)"}}],"isPartial":false},{"annotations":[{"id":"origin","value":"INTEGRATION"},{"id":"isFinal"},{"id":"lastUpdatedAt","value":"2025-03-27T20:38:52.248835Z"}],"id":"CS_MASTER_DOMAIN","name":"Master
+        Domain Concepts","names":{"en":"Master Domain Concepts"},"description":"Standardized
+        definitions for data elements specific to particular domains or subject areas.
+        This includes concepts and attributes related to macroeconomics, finance,
+        socio-demographics, and other specialized fields.","descriptions":{"en":"Standardized
+        definitions for data elements specific to particular domains or subject areas.
+        This includes concepts and attributes related to macroeconomics, finance,
+        socio-demographics, and other specialized fields."},"version":"1.0.0","agencyID":"IMF","concepts":[{"annotations":[],"id":"ACCOUNTING_ENTRY","name":"Accounting
+        Entry","names":{"en":"Accounting Entry"},"description":"A classification that
+        identifies whether a transaction represents a use of resources, a source of
+        funds, an asset, a liability, or a change in equity.  ","descriptions":{"en":"A
+        classification that identifies whether a transaction represents a use of resources,
+        a source of funds, an asset, a liability, or a change in equity.  "},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_ACCOUNTING_ENTRY(2.0+.0)"}},{"annotations":[],"id":"COMMODITY","name":"Commodity","names":{"en":"Commodity"},"description":"
+        Comprehensive list of all the different commodity codes used in IMF.","descriptions":{"en":"
+        Comprehensive list of all the different commodity codes used in IMF."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_COMMODITY(2.0+.0)"}},{"annotations":[],"id":"SECTOR","name":"Sector","names":{"en":"Sector"},"description":"A
+        classification of economic entities based on their primary function and economic
+        behavior, such as households, corporations, government, or non-profit institutions.","descriptions":{"en":"A
+        classification of economic entities based on their primary function and economic
+        behavior, such as households, corporations, government, or non-profit institutions."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_SECTOR(2.0+.0)"}},{"annotations":[],"id":"COUNTERPART_SECTOR","name":"Counterpart
+        Sector","names":{"en":"Counterpart Sector"},"description":"In the context
+        of a specific transaction or economic flow, the counterpart sector refers
+        to the institutional sector on the opposite side of the transaction.","descriptions":{"en":"In
+        the context of a specific transaction or economic flow, the counterpart sector
+        refers to the institutional sector on the opposite side of the transaction."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_SECTOR(2.0+.0)"}},{"annotations":[],"id":"EXRATE","name":"Exchange
+        Rate","names":{"en":"Exchange Rate"},"description":"Represents a set of codes
+        identifying the exchange rate between two currencies. An exchange rate indicates
+        how much of one currency is needed to buy one unit of another currency.  It
+        is derived by comparing the value of one currency to another, often influenced
+        by economic factors like interest rates, inflation, and government policy.
+        This codelist includes various exchange rate calculations, such as period
+        averages, pre-Euro rates, and those involving Special Drawing Rights (SDRs).","descriptions":{"en":"Represents
+        a set of codes identifying the exchange rate between two currencies. An exchange
+        rate indicates how much of one currency is needed to buy one unit of another
+        currency.  It is derived by comparing the value of one currency to another,
+        often influenced by economic factors like interest rates, inflation, and government
+        policy. This codelist includes various exchange rate calculations, such as
+        period averages, pre-Euro rates, and those involving Special Drawing Rights
+        (SDRs)."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_EXRATE(1.0+.0)"}},{"annotations":[],"id":"FLOW_STOCK_ENTRY","name":"Flow
+        or stock entry","names":{"en":"Flow or stock entry"},"description":"A classification
+        that indicates whether a data point represents a flow (a quantity measured
+        over a period of time) or a stock (a quantity measured at a specific point
+        in time).","descriptions":{"en":"A classification that indicates whether a
+        data point represents a flow (a quantity measured over a period of time) or
+        a stock (a quantity measured at a specific point in time)."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_FSENTRY(2.0+.0)"}},{"annotations":[],"id":"FUNCTIONAL_CAT","name":"Functional
+        category","names":{"en":"Functional category"},"description":"A classification
+        used to categorize investments based on their purpose or function, such as
+        equity investments, debt investments, or other investments.","descriptions":{"en":"A
+        classification used to categorize investments based on their purpose or function,
+        such as equity investments, debt investments, or other investments."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_FUNCTIONAL_CAT(2.0+.0)"}},{"annotations":[],"id":"GFS_STO","name":"GFS
+        Stocks, Transactions, Other Flows","names":{"en":"GFS Stocks, Transactions,
+        Other Flows"},"description":"A classification of data items used in the Government
+        Finance Statistics (GFS) framework, distinguishing between stocks (levels
+        at a point in time), transactions (changes over a period), and other flows.","descriptions":{"en":"A
+        classification of data items used in the Government Finance Statistics (GFS)
+        framework, distinguishing between stocks (levels at a point in time), transactions
+        (changes over a period), and other flows."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_GFS_STO(2.0+.0)"}},{"annotations":[],"id":"INDEX_TYPE","name":"Index
+        type","names":{"en":"Index type"},"description":"Type of index prices. ","descriptions":{"en":"Type
+        of index prices. "},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_INDEX_TYPE(2.0+.0)"}},{"annotations":[],"id":"INT_TTC","name":"Interest
+        Rate types, Terms and Conditions","names":{"en":"Interest Rate types, Terms
+        and Conditions"},"description":"A classification of interest rates based on
+        their type (fixed or floating), terms (maturity), and other conditions (e.g.,
+        collateralization, reference rates).","descriptions":{"en":"A classification
+        of interest rates based on their type (fixed or floating), terms (maturity),
+        and other conditions (e.g., collateralization, reference rates)."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_INT_TTC(2.0+.0)"}},{"annotations":[],"id":"INSTR_ASSET","name":"Instrument
+        and Assets Classification","names":{"en":"Instrument and Assets Classification"},"description":"Because
+        of the symmetry of financial assets and liabilities, the term ‘instrument’
+        is used to relate to both the asset and the liability aspect of financial
+        transactions, other flows and financial balance sheets.  (Source: Handbook
+        of National Accounting, 2013)","descriptions":{"en":"Because of the symmetry
+        of financial assets and liabilities, the term ‘instrument’ is used to relate
+        to both the asset and the liability aspect of financial transactions, other
+        flows and financial balance sheets.  (Source: Handbook of National Accounting,
+        2013)"},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_INSTR_ASSET(2.0+.0)"}},{"annotations":[],"id":"INT_ACC_ITEM","name":"International
+        Accounts Item","names":{"en":"International Accounts Item"},"description":"A
+        classification of transactions in the balance of payments, such as trade in
+        goods, services, income, and financial flows.","descriptions":{"en":"A classification
+        of transactions in the balance of payments, such as trade in goods, services,
+        income, and financial flows."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_INT_ACC_ITEM(2.0+.0)"}},{"annotations":[],"id":"ACCOUNTS","name":"Macroeconomic
+        and Financial Accounts","names":{"en":"Macroeconomic and Financial Accounts"},"description":"A
+        framework for organizing macroeconomic and financial data into a set of integrated
+        accounts and tables that provide a comprehensive overview of an economy.","descriptions":{"en":"A
+        framework for organizing macroeconomic and financial data into a set of integrated
+        accounts and tables that provide a comprehensive overview of an economy."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_ACCOUNTS(2.0+.0)"}},{"annotations":[],"id":"FI_MATURITY","name":"Maturity
+        of Financial Instrument","names":{"en":"Maturity of Financial Instrument"},"description":"A
+        classification of financial instruments based on their remaining time to maturity
+        or expiration.","descriptions":{"en":"A classification of financial instruments
+        based on their remaining time to maturity or expiration."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_FI_MATURITY(2.0+.0)"}},{"annotations":[],"id":"MFS_INSTR","name":"Monetary
+        and Financial Instruments","names":{"en":"Monetary and Financial Instruments"},"description":"A
+        classification of financial instruments used in monetary and financial statistics,
+        including currency, deposits, loans, securities, and derivatives.","descriptions":{"en":"A
+        classification of financial instruments used in monetary and financial statistics,
+        including currency, deposits, loans, securities, and derivatives."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_MFS_INSTR(2.0+.0)"}},{"annotations":[],"id":"NA_STO","name":"Stocks,
+        Transactions, Other Flows","names":{"en":"Stocks, Transactions, Other Flows"},"description":"A
+        classification of data items used in the System of National Accounts (SNA)
+        framework, distinguishing between stocks (levels at a point in time), transactions
+        (changes over a period), and other flows.","descriptions":{"en":"A classification
+        of data items used in the System of National Accounts (SNA) framework, distinguishing
+        between stocks (levels at a point in time), transactions (changes over a period),
+        and other flows."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_NA_STO(2.0+.0)"}},{"annotations":[],"id":"PRICES","name":"Prices","names":{"en":"Prices"},"description":"Represents
+        different types of prices or price adjustments, including those that have
+        been adjusted for inflation (real or constant prices) and those that have
+        not (nominal or current prices). It also includes various methods for adjusting
+        prices for inflation, such as using deflators or converting to a constant
+        base period.","descriptions":{"en":"Represents different types of prices or
+        price adjustments, including those that have been adjusted for inflation (real
+        or constant prices) and those that have not (nominal or current prices). It
+        also includes various methods for adjusting prices for inflation, such as
+        using deflators or converting to a constant base period."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_PRICES(2.0+.0)"}},{"annotations":[],"id":"STATISTICAL_MEASURES","name":"Statistical
+        Measures","names":{"en":"Statistical Measures"},"description":"Describe characteristics
+        of a group of data. They summarize the distribution, central tendency, or
+        spread of multiple values.","descriptions":{"en":"Describe characteristics
+        of a group of data. They summarize the distribution, central tendency, or
+        spread of multiple values."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_STATISTICAL_MEASURES(1.0+.0)"}},{"annotations":[],"id":"TRADE_FLOW","name":"Trade
+        flow","names":{"en":"Trade flow"},"description":"Data related to the movement
+        of goods and services between countries, including exports and imports.","descriptions":{"en":"Data
+        related to the movement of goods and services between countries, including
+        exports and imports."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_TRADE_FLOW(2.0+.0)"}},{"annotations":[],"id":"VALUATION","name":"Valuation","names":{"en":"Valuation"},"description":"Valuation
+        refers to the rules and conventions used for recording monetary flows and
+        stocks in macroeconomic statistics. Standard national accounts valuations
+        include the basic price (what the seller receives) and the purchaser''s price
+        (what the purchaser pays). The purchaser''s price is the basic price, plus
+        taxes less subsidies on products, plus invoiced transportation and insurance
+        services, plus distribution margin. International trade in goods considers
+        the free on board (fob) price and cost-insurance-freight price, among others.
+        Other valuation types include prices used in financial markets (e.g., buy
+        and sell prices).","descriptions":{"en":"Valuation refers to the rules and
+        conventions used for recording monetary flows and stocks in macroeconomic
+        statistics. Standard national accounts valuations include the basic price
+        (what the seller receives) and the purchaser''s price (what the purchaser
+        pays). The purchaser''s price is the basic price, plus taxes less subsidies
+        on products, plus invoiced transportation and insurance services, plus distribution
+        margin. International trade in goods considers the free on board (fob) price
+        and cost-insurance-freight price, among others. Other valuation types include
+        prices used in financial markets (e.g., buy and sell prices)."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_VALUATION(2.0+.0)"}},{"annotations":[],"id":"SOC_CONCEPTS","name":"Social
+        Concepts","names":{"en":"Social Concepts"},"description":"A broad category
+        encompassing various social indicators, such as tourism and labor concepts.","descriptions":{"en":"A
+        broad category encompassing various social indicators, such as tourism and
+        labor concepts."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_SOC_CONCEPTS(1.0+.0)"}},{"annotations":[],"id":"COFOG","name":"COFOG","names":{"en":"COFOG"},"description":"The
+        Classification of the Functions of Government, a standardized system for classifying
+        government expenditures by purpose.","descriptions":{"en":"The Classification
+        of the Functions of Government, a standardized system for classifying government
+        expenditures by purpose."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_COFOG(2.0+.0)"}},{"annotations":[],"id":"COICOP_1999","name":"Expenditure
+        Category","names":{"en":"Expenditure Category"},"description":"The Classification
+        of Individual Consumption According to Purpose (COICOP) 1999 is a standardized
+        classification system developed by the United Nations Statistics Division
+        to categorize household consumption expenditures by purpose. It includes 14
+        divisions, 47 groups, and 117 classes.","descriptions":{"en":"The Classification
+        of Individual Consumption According to Purpose (COICOP) 1999 is a standardized
+        classification system developed by the United Nations Statistics Division
+        to categorize household consumption expenditures by purpose. It includes 14
+        divisions, 47 groups, and 117 classes."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_COICOP_1999(1.0+.0)"}},{"annotations":[],"id":"COICOP_2018","name":"Expenditure
+        Category (COICOP 2018)","names":{"en":"Expenditure Category (COICOP 2018)"},"description":"The
+        Classification of Individual Consumption According to Purpose (COICOP) 2018
+        is an updated and expanded version of the COICOP classification system, designed
+        to better reflect the evolving consumption patterns of the 21st century. It
+        includes 14 divisions, 50 groups, 153 classes, and 449 subclasses.","descriptions":{"en":"The
+        Classification of Individual Consumption According to Purpose (COICOP) 2018
+        is an updated and expanded version of the COICOP classification system, designed
+        to better reflect the evolving consumption patterns of the 21st century. It
+        includes 14 divisions, 50 groups, 153 classes, and 449 subclasses."},"coreRepresentation":{"enumeration":"urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_COICOP_2018(1.0+.0)"}}],"isPartial":false}],"dataStructures":[{"annotations":[{"id":"origin","value":"INTEGRATION"},{"id":"isFinal"},{"id":"lastUpdatedAt","value":"2025-08-15T07:00:10.645291Z"}],"id":"DSD_CPI","name":"Consumer
+        Price Index (CPI)","names":{"en":"Consumer Price Index (CPI)"},"descriptions":{},"version":"5.0.0","agencyID":"IMF.STA","dataStructureComponents":{"attributeList":{"annotations":[],"id":"AttributeDescriptor","metadataAttributeUsages":[{"annotations":[],"metadataAttributeReference":"DOI","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"FULL_DESCRIPTION","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"AUTHOR","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"PUBLISHER","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"DEPARTMENT","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"CONTACT_POINT","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"TOPIC","attributeRelationship":{"dimensions":["INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"metadataAttributeReference":"TOPIC_DATASET","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"KEYWORDS","attributeRelationship":{"dimensions":["INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"metadataAttributeReference":"KEYWORDS_DATASET","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"LANGUAGE","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"PUBLICATION_DATE","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"UPDATE_DATE","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"METHODOLOGY","attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"metadataAttributeReference":"METHODOLOGY_NOTES","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"ACCESS_SHARING_LEVEL","attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"metadataAttributeReference":"ACCESS_SHARING_NOTES","attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"metadataAttributeReference":"SECURITY_CLASSIFICATION","attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"metadataAttributeReference":"SOURCE","attributeRelationship":{"observation":{}}},{"annotations":[],"metadataAttributeReference":"SHORT_SOURCE_CITATION","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"FULL_SOURCE_CITATION","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"LICENSE","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"SUGGESTED_CITATION","attributeRelationship":{"none":{}}},{"annotations":[],"metadataAttributeReference":"KEY_INDICATOR","attributeRelationship":{"dimensions":["INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"metadataAttributeReference":"SERIES_NAME","attributeRelationship":{"dimensions":["INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION"]}}],"attributes":[{"annotations":[],"id":"SCALE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).SCALE","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"id":"PRECISION","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).PRECISION","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"observation":{}}},{"annotations":[],"id":"DECIMALS_DISPLAYED","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).DECIMALS_DISPLAYED","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"id":"REPORTING_PERIOD_TYPE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).REPORTING_PERIOD_TYPE","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"id":"TRANSFORMATION","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).TRANSFORMATION","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"id":"UNIT","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).UNIT","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["TYPE_OF_TRANSFORMATION"]}},{"annotations":[],"id":"DERIVATION_TYPE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).DERIVATION_TYPE","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"observation":{}}},{"annotations":[],"id":"OVERLAP","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).OVERLAP","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"id":"REFERENCE_PERIOD","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).REFERENCE_PERIOD","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"observation":{}}},{"annotations":[],"id":"COMMON_REFERENCE_PERIOD","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF.STA:CS_MASTER(1.0+.0).COMMON_REFERENCE_PERIOD","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}},{"annotations":[],"id":"STATUS","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF.STA:CS_MASTER(1.0+.0).STATUS","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"observation":{}}},{"annotations":[],"id":"IFS_FLAG","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF.STA:CS_MASTER(1.0+.0).IFS_FLAG","isMandatory":false,"conceptRoles":[],"attributeRelationship":{"dimensions":["COUNTRY","INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION","FREQUENCY"]}}]},"dimensionList":{"annotations":[],"id":"DimensionDescriptor","dimensions":[{"annotations":[],"id":"COUNTRY","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DATA(1.0+.0).COUNTRY","position":0,"type":"Dimension","conceptRoles":[]},{"annotations":[],"id":"INDEX_TYPE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DOMAIN(1.0+.0).INDEX_TYPE","position":1,"type":"Dimension","conceptRoles":[]},{"annotations":[],"id":"COICOP_1999","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_DOMAIN(1.0+.0).COICOP_1999","position":2,"type":"Dimension","conceptRoles":[]},{"annotations":[],"id":"TYPE_OF_TRANSFORMATION","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF.STA:CS_CPI(5.0+.0).TYPE_OF_TRANSFORMATION","position":3,"type":"Dimension","conceptRoles":[]},{"annotations":[],"id":"FREQUENCY","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).FREQ","position":4,"type":"Dimension","conceptRoles":["urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SDMX:SDMX_CONCEPT_ROLES(1.0).FREQ"]}],"timeDimensions":[{"annotations":[],"id":"TIME_PERIOD","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).TIME_PERIOD","localRepresentation":{"format":{"dataType":"ObservationalTimePeriod"}},"position":5,"type":"TimeDimension"}]},"groups":[{"annotations":[],"id":"GROUP_TYPE_OF_TRANSFORMATION","groupDimensions":["TYPE_OF_TRANSFORMATION"]},{"annotations":[],"id":"GROUP_INDEX_TYPE__COICOP_1999__TYPE_OF_TRANSFORMATION","groupDimensions":["INDEX_TYPE","COICOP_1999","TYPE_OF_TRANSFORMATION"]}],"measureList":{"annotations":[],"id":"MeasureDescriptor","measures":[{"annotations":[],"id":"OBS_VALUE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER_SYSTEM(1.0+.0).OBS_VALUE","isMandatory":false,"conceptRoles":[]}]}},"metadata":"urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=IMF:MSD_REF_IMF_DATASET(2.0+.0)"}],"metadataStructures":[{"annotations":[{"id":"origin","value":"INTEGRATION"},{"id":"isFinal"},{"id":"lastUpdatedAt","value":"2025-08-18T17:36:48.870285Z"}],"id":"MSD_REF_IMF_DATASET","name":"Reference
+        Metadata Structure for IMF Datasets","names":{"en":"Reference Metadata Structure
+        for IMF Datasets"},"description":"A subset of the Enterprise Metadata Standard
+        (EMS) consisting of standardized set of descriptive elements that apply across
+        all datasets created and maintained within the International Monetary Fund
+        (IMF). These elements, such as data source, definitions, methodology, quality
+        flags, topics, keywords, data permissions facilitate discoverability, understanding,
+        and appropriate use of IMF data.","descriptions":{"en":"A subset of the Enterprise
+        Metadata Standard (EMS) consisting of standardized set of descriptive elements
+        that apply across all datasets created and maintained within the International
+        Monetary Fund (IMF). These elements, such as data source, definitions, methodology,
+        quality flags, topics, keywords, data permissions facilitate discoverability,
+        understanding, and appropriate use of IMF data."},"version":"2.2.0","agencyID":"IMF","metadataStructureComponents":{"metadataAttributeList":{"annotations":[],"metadataAttributes":[{"annotations":[],"id":"DOI","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).DOI","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"FULL_DESCRIPTION","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).FULL_DESCRIPTION","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"AUTHOR","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).AUTHOR","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"PUBLISHER","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).PUBLISHER","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"DEPARTMENT","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).DEPARTMENT","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"CONTACT_POINT","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).CONTACT_POINT","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"CREATOR","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).CREATOR","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"DATA_OWNER","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).DATA_OWNER","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"DATA_STEWARD","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).DATA_STEWARD","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"TOPIC","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).TOPIC","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"TOPIC_DATASET","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).TOPIC_DATASET","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"KEYWORDS","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).KEYWORDS","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"KEYWORDS_DATASET","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).KEYWORDS_DATASET","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"LANGUAGE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).LANGUAGE","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"PUBLICATION_DATE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).PUBLICATION_DATE","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"UPDATE_DATE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).UPDATE_DATE","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"METHODOLOGY","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).METHODOLOGY","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"METHODOLOGY_NOTES","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).METHODOLOGY_NOTES","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"ACCESS_SHARING_LEVEL","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).ACCESS_SHARING_LEVEL","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"ACCESS_SHARING_NOTES","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).ACCESS_SHARING_NOTES","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"SECURITY_CLASSIFICATION","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).SECURITY_CLASSIFICATION","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"SOURCE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).SOURCE","maxOccurs":25,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"SHORT_SOURCE_CITATION","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).SHORT_SOURCE_CITATION","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"FULL_SOURCE_CITATION","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).FULL_SOURCE_CITATION","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"LICENSE","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).LICENSE","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"SUGGESTED_CITATION","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).SUGGESTED_CITATION","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"KEY_INDICATOR","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).KEY_INDICATOR","maxOccurs":1,"minOccurs":0,"isPresentational":false},{"annotations":[],"id":"SERIES_NAME","conceptIdentity":"urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=IMF:CS_MASTER(2.0+.0).SERIES_NAME","maxOccurs":1,"minOccurs":0,"isPresentational":false}]}}}]},"meta":{"schema":"https://raw.githubusercontent.com/sdmx-twg/sdmx-json/master/metadata-message/tools/schemas/2.0.0/sdmx-json-metadata-schema.json","id":"IDREF4292","test":false,"prepared":"2026-12-08T11:40:44.803683908Z","contentLanguages":["en"],"sender":{"id":"IMF"}}}'
+  recorded_at: 2026-12-08 12:40:44
+- request:
+    method: GET
+    uri: https://api.imf.org/external/sdmx/3.0/availability/dataflow/IMF.STA/CPI/+/*/TYPE_OF_TRANSFORMATION?c%5BCOUNTRY%5D=USA&mode=available&references=none
+  response:
+    status: 200
+    headers:
+      content-type: application/json
+      x-content-type-options: nosniff
+      x-xss-protection: '0'
+      cache-control: no-cache, no-store, max-age=0, must-revalidate
+      pragma: no-cache
+      expires: '0'
+      strict-transport-security: max-age=31536000 ; includeSubDomains
+      x-frame-options: DENY
+      server: istio-envoy
+    body:
+      string: '{"data":{"dataConstraints":[{"links":[{"urn":"urn:sdmx:org.sdmx.infomodel.registry.DataConstraint=IMF.STA:CPI(5.0.0)","type":"dataconstraint","rel":"self"}],"annotations":[{"id":"series_count","title":"150","type":"sdmx_metrics"},{"id":"time_period_start","title":"1950-01-01","type":"sdmx_metrics"},{"id":"time_period_end","title":"2026-11-01","type":"sdmx_metrics"}],"id":"CPI","name":"Data
+        Constraint","names":{"en":"Data Constraint"},"description":"Data Availability
+        Constraint","descriptions":{"en":"Data Availability Constraint"},"version":"5.0.0","agencyID":"IMF.STA","role":"Actual","constraintAttachment":{"dataStructures":["urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=IMF.STA:DSD_CPI(5.0.0)"]},"cubeRegions":[{"include":true,"components":[{"id":"TYPE_OF_TRANSFORMATION","include":false,"removePrefix":false,"values":[{"value":"IX"},{"value":"POP_PCH_PA_PT"},{"value":"SRP_IX"},{"value":"SRP_POP_PCH_PA_PT"},{"value":"SRP_YOY_PCH_PA_PT"},{"value":"WGT"},{"value":"WGT_PT"},{"value":"YOY_PCH_PA_PT"}]}],"keyValues":[],"annotations":[]}]}]},"meta":{"schema":"https://raw.githubusercontent.com/sdmx-twg/sdmx-json/master/metadata-message/tools/schemas/2.0.0/sdmx-json-metadata-schema.json","id":"IDREF8318","test":false,"prepared":"2026-12-08T11:40:45.910735363Z","contentLanguages":["en"],"sender":{"id":"IMF"}}}'
+  recorded_at: 2026-12-08 12:40:45
+- request:
+    method: GET
+    uri: https://api.imf.org/external/sdmx/3.0/structure/codelist/IMF.STA/CL_CPI_TYPE_OF_TRANSFORMATION/5.0+.0
+  response:
+    status: 200
+    headers:
+      content-type: application/vnd.sdmx.structure+json;version=2.0.0
+      x-content-type-options: nosniff
+      x-xss-protection: '0'
+      cache-control: no-cache, no-store, max-age=0, must-revalidate
+      pragma: no-cache
+      expires: '0'
+      strict-transport-security: max-age=31536000 ; includeSubDomains
+      x-frame-options: DENY
+      server: istio-envoy
+    body:
+      string: '{"data":{"codelists":[{"annotations":[{"id":"origin","value":"INTEGRATION"},{"id":"isFinal"},{"id":"lastUpdatedAt","value":"2025-08-15T07:00:10.561296Z"}],"id":"CL_CPI_TYPE_OF_TRANSFORMATION","name":"Consumer
+        Price Index (CPI) Type of Transformation","names":{"en":"Consumer Price Index
+        (CPI) Type of Transformation"},"descriptions":{},"version":"5.0.0","agencyID":"IMF.STA","isPartial":false,"codes":[{"annotations":[],"id":"IX","name":"Index","names":{"en":"Index"},"description":"A
+        statistical measure that expresses the relative change in a variable in the
+        current period compared to the index reference period.","descriptions":{"en":"A
+        statistical measure that expresses the relative change in a variable in the
+        current period compared to the index reference period."}},{"annotations":[],"id":"POP_PCH_PA_PT","name":"Period
+        average, Period-over-period percent change","names":{"en":"Period average,
+        Period-over-period percent change"},"description":"Average percentage change
+        of the data series over a defined period. A ratio expressed as a fraction
+        of 100.","descriptions":{"en":"Average percentage change of the data series
+        over a defined period. A ratio expressed as a fraction of 100."}},{"annotations":[],"id":"YOY_PCH_PA_PT","name":"Period
+        average, Year-over-year (YOY) percent change","names":{"en":"Period average,
+        Year-over-year (YOY) percent change"},"description":"The percentage change
+        over two consecutive years in the average value of an index for the current
+        period compared to the previous period. This provides a measure of how the
+        average relative value (compared to the base period) has changed over two
+        consecutive periods. A ratio expressed as a fraction of 100.","descriptions":{"en":"The
+        percentage change over two consecutive years in the average value of an index
+        for the current period compared to the previous period. This provides a measure
+        of how the average relative value (compared to the base period) has changed
+        over two consecutive periods. A ratio expressed as a fraction of 100."}},{"annotations":[],"id":"WGT","name":"Weight","names":{"en":"Weight"},"description":"Weight
+        refers to a numerical value assigned to each observation in a dataset to adjust
+        its relative importance in calculations.","descriptions":{"en":"Weight refers
+        to a numerical value assigned to each observation in a dataset to adjust its
+        relative importance in calculations."}},{"annotations":[],"id":"WGT_PT","name":"Weight,
+        Percent","names":{"en":"Weight, Percent"},"description":"Weight refers to
+        a numerical value assigned to each observation in a dataset to adjust its
+        relative importance in calculations. A ratio expressed as a fraction of 100.","descriptions":{"en":"Weight
+        refers to a numerical value assigned to each observation in a dataset to adjust
+        its relative importance in calculations. A ratio expressed as a fraction of
+        100."}},{"annotations":[],"id":"SRP_IX","name":"Standard reference period
+        (2010=100), Index","names":{"en":"Standard reference period (2010=100), Index"},"description":"Standard
+        Reference Period (SRP) is a consistent timeframe used for comparing data over
+        time. A statistical measure that expresses the relative change in a variable
+        in the current period compared to the index reference period.","descriptions":{"en":"Standard
+        Reference Period (SRP) is a consistent timeframe used for comparing data over
+        time. A statistical measure that expresses the relative change in a variable
+        in the current period compared to the index reference period."}},{"annotations":[],"id":"SRP_POP_PCH_PA_PT","name":"Standard
+        reference period (2010=100), Period average, Period-over-period percent change","names":{"en":"Standard
+        reference period (2010=100), Period average, Period-over-period percent change"},"description":"Standard
+        Reference Period (SRP) is a consistent timeframe used for comparing data over
+        time. Average percentage change of the data series over a defined period.
+        A ratio expressed as a fraction of 100.","descriptions":{"en":"Standard Reference
+        Period (SRP) is a consistent timeframe used for comparing data over time.
+        Average percentage change of the data series over a defined period. A ratio
+        expressed as a fraction of 100."}},{"annotations":[],"id":"SRP_YOY_PCH_PA_PT","name":"Standard
+        reference period (2010=100), Period average, Year-over-year (YOY) percent
+        change","names":{"en":"Standard reference period (2010=100), Period average,
+        Year-over-year (YOY) percent change"},"description":"Standard Reference Period
+        (SRP) is a consistent timeframe used for comparing data over time. The percentage
+        change over two consecutive years in the average value of an index for the
+        current period compared to the previous period. This provides a measure of
+        how the average relative value (compared to the base period) has changed over
+        two consecutive periods. A ratio expressed as a fraction of 100.","descriptions":{"en":"Standard
+        Reference Period (SRP) is a consistent timeframe used for comparing data over
+        time. The percentage change over two consecutive years in the average value
+        of an index for the current period compared to the previous period. This provides
+        a measure of how the average relative value (compared to the base period)
+        has changed over two consecutive periods. A ratio expressed as a fraction
+        of 100."}}],"codelistExtensions":[]}]},"meta":{"schema":"https://raw.githubusercontent.com/sdmx-twg/sdmx-json/master/metadata-message/tools/schemas/2.0.0/sdmx-json-metadata-schema.json","id":"IDREF3905","test":false,"prepared":"2026-12-08T11:40:46.421424515Z","contentLanguages":["en"],"sender":{"id":"IMF"}}}'
+  recorded_at: 2026-12-08 12:40:46
+recorded_with: imf.data cassette

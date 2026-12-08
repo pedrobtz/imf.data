@@ -10,20 +10,24 @@ set_imf_proxy(
   port = NULL,
   username = NULL,
   password = NULL,
-  auth = proxy_auth_methods
+  auth = "basic"
 )
 
 clear_imf_proxy()
 }
 \arguments{
-\item{url}{Proxy URL: an \verb{http://} URL or a bare \code{host} or \code{host:port}.}
+\item{url}{Proxy URL: an \verb{http://} URL or a bare \code{host} or \code{host:port}.
+Credentials in it must be percent-encoded; \code{username} and \code{password}
+need no encoding.}
 
 \item{port}{Optional proxy port, used when \code{url} does not give one.}
 
 \item{username, password}{Optional proxy credentials. Supply both or neither.}
 
-\item{auth}{Proxy authentication method. Only \code{"basic"} is supported; the
-other methods accepted before imf.data 0.3.0 raise an error.}
+\item{auth}{Proxy authentication method. Only \code{"basic"} is supported. The
+other methods httr2 offered before imf.data 0.3.0 (\code{"digest"}, \code{"ntlm"}
+and others) raise an error rather than fall back to Basic, which would
+send the credentials in clear to a proxy that asked for another scheme.}
 }
 \value{
 A redacted summary of the previous proxy configuration, invisibly.
@@ -35,12 +39,16 @@ the proxy by the HTTP client, and omitted from returned configuration
 summaries.
 }
 \details{
-Standard proxy environment variables such as \code{HTTPS_PROXY}, \code{HTTP_PROXY},
-and \code{NO_PROXY} continue to work when no package-specific proxy is set.
-
 Requests go through \href{https://cran.r-project.org/package=zuhttp}{zuhttp},
 which supports \verb{http://} proxies with Basic authentication. HTTPS requests
 reach the API through the proxy's \code{CONNECT} tunnel.
+
+When no proxy is set here, zuhttp reads the proxy environment variables
+(\code{https_proxy} or \code{HTTPS_PROXY}, \code{all_proxy} or \code{ALL_PROXY}, and \code{no_proxy}
+or \code{NO_PROXY}). The proxy they name must be an \verb{http://} proxy too; an
+\verb{https://} or \verb{socks5://} one makes every request fail. A proxy set with
+\code{set_imf_proxy()} takes precedence over them, and \code{NO_PROXY} is then not
+consulted. The macOS limitation below applies to either.
 }
 \section{macOS}{
 

@@ -166,8 +166,10 @@ cassette_unhandled <- function(req, path) {
 # The mock transport's handler. `record` is one of the VCR_RECORD modes:
 # "none" replays and fails on a miss; "once" records only when the cassette
 # file does not exist yet; "new_episodes" replays hits and records misses;
-# "all" records every request, replacing the cassette.
-cassette_handler <- function(path, record) {
+# "all" records every request, replacing the cassette. `live` performs a
+# request on the network and returns list(interaction, response); tests of
+# the record modes pass a stand-in.
+cassette_handler <- function(path, record, live = cassette_record) {
   existed <- file.exists(path)
   # The tape grows as requests are recorded, so it lives in an environment
   # the handler updates.
@@ -193,7 +195,7 @@ cassette_handler <- function(path, record) {
     if (!can_record) {
       stop(cassette_unhandled(req, path))
     }
-    recorded <- cassette_record(req)
+    recorded <- live(req)
     at <- if (is.na(hit)) length(state$tape) + 1L else hit
     state$tape[[at]] <- recorded$interaction
     state$keys[[at]] <- key
@@ -267,4 +269,68 @@ capture_request <- function(code) {
     code
   )
   seen
+}
+
+# Clears the package proxy for the calling test and restores whatever was set
+# before when the test ends.
+local_imf_proxy <- function(env = parent.frame()) {
+  previous <- imf_data_state$proxy
+  imf_data_state$proxy <- NULL
+  withr::defer(imf_data_state$proxy <- previous, envir = env)
+  invisible(previous)
+}
+
+# Stand-ins for testing the record modes without a network: fake_live()
+# answers each request with a body that counts the calls, and returns
+# list(live, calls) for cassette_handler(live = ).
+fake_live <- function() {
+  state <- new.env(parent = emptyenv())
+  state$calls <- 0L
+  live <- function(req) {
+    state$calls <- state$calls + 1L
+    body <- sprintf('{"live":%d}', state$calls)
+    list(
+      interaction = list(
+        request = list(method = toupper(req$method), uri = req$url),
+        response = list(
+          status = 200L,
+          headers = list(`content-type` = "application/json"),
+          body = list(string = body)
+        )
+      ),
+      response = zuhttp::zu_response(
+        200L,
+        headers = c("Content-Type" = "application/json"),
+        body = body
+      )
+    )
+  }
+  list(live = live, calls = function() state$calls)
+}
+
+write_tape <- function(path, uris, body = '{"tape":true}') {
+  yaml::write_yaml(
+    list(
+      http_interactions = lapply(uris, function(uri) {
+        list(
+          request = list(method = "GET", uri = uri),
+          response = list(
+            status = 200L,
+            headers = list(`content-type` = "application/json"),
+            body = list(string = body)
+          )
+        )
+      })
+    ),
+    path
+  )
+}
+
+fetch <- function(handler, uri) {
+  req <- zuhttp::zu_request("GET", uri)
+  zuhttp::zu_resp_text(handler(req))
+}
+
+tape_uris <- function(path) {
+  vapply(cassette_read(path), function(i) i$request$uri, character(1))
 }

@@ -1,10 +1,18 @@
-# DSD resolution reports missing or malformed structures
+# get_data validates attribute vectors before requesting data
 
     Code
-      list_dimensions("NOT_A_DATAFLOW")
+      get_data("CPI", attributes = NA_character_)
     Condition
       Error:
-      ! Dataflow `IMF.STA:NOT_A_DATAFLOW` was not found.
+      ! `attributes` must be a character vector.
+
+---
+
+    Code
+      get_data("CPI", attributes = list("STATUS"))
+    Condition
+      Error:
+      ! `attributes` must be a character vector.
 
 # list_dimension_values rejects unknown dimensions
 
@@ -13,6 +21,14 @@
     Condition
       Error:
       ! Unknown dimension `NOT_A_DIMENSION`. Available dimensions: COUNTRY, INDEX_TYPE, COICOP_1999, TYPE_OF_TRANSFORMATION, FREQUENCY, TIME_PERIOD.
+
+# parse_data_message rejects non-numeric measures
+
+    Code
+      parse_data_message(response)
+    Condition
+      Error:
+      ! Malformed SDMX response: measure `OBS_VALUE` contains non-numeric value "not-a-number".
 
 # parse_data_message rejects malformed indexed payloads
 
@@ -38,37 +54,31 @@
       Error:
       ! Malformed SDMX response: a data structure index points outside the structures array.
 
-# indexed value helpers reject invalid positions
+# get_data warns and returns a typed empty result on HTTP 204 (#40)
 
     Code
-      dimension_value(dimension, "bad")
+      result <- with_mock_api(function(req) zuhttp::zu_response(204L), get_data("CPI",
+        filters = list(COUNTRY = "USA")))
     Condition
-      Error:
-      ! Malformed SDMX response: The index for dimension `COUNTRY` must be a non-negative whole number.
+      Warning:
+      The IMF API returned no content for this query.
 
----
+# get_data returns a typed empty result
 
     Code
-      dimension_value(dimension, .Machine$integer.max)
+      result <- get_data("CPI", filters = list(COUNTRY = "ZZZ", INDEX_TYPE = "CPI",
+        COICOP_1999 = "_T", TYPE_OF_TRANSFORMATION = "IX", FREQUENCY = "M"))
     Condition
-      Error:
-      ! Malformed SDMX response: The index for dimension `COUNTRY` is too large.
+      Warning:
+      No observations matched the query.
 
----
+# DSD resolution reports missing or malformed structures
 
     Code
-      decode_key(1L, list(dimension))
+      list_dimensions("NOT_A_DATAFLOW")
     Condition
       Error:
-      ! Malformed SDMX response: An indexed key is not one character value.
-
-# parse_data_message rejects non-numeric measures
-
-    Code
-      parse_data_message(response)
-    Condition
-      Error:
-      ! Malformed SDMX response: measure `OBS_VALUE` contains non-numeric value "not-a-number".
+      ! Dataflow `IMF.STA:NOT_A_DATAFLOW` was not found.
 
 # parse_data_message handles empty and malformed message shapes
 
@@ -102,15 +112,6 @@
       Error:
       ! Malformed SDMX response: an observation is not an indexed value array.
 
-# get_data returns a typed empty result
-
-    Code
-      result <- get_data("CPI", filters = list(COUNTRY = "ZZZ", INDEX_TYPE = "CPI",
-        COICOP_1999 = "_T", TYPE_OF_TRANSFORMATION = "IX", FREQUENCY = "M"))
-    Condition
-      Warning:
-      No observations matched the query.
-
 # get_data validates requested attributes
 
     Code
@@ -121,19 +122,27 @@
       Error:
       ! Unknown attributes: UNKNOWN. Available attributes: SCALE, DECIMALS_DISPLAYED, OVERLAP, COMMON_REFERENCE_PERIOD, IFS_FLAG, PRECISION, DERIVATION_TYPE, REFERENCE_PERIOD, STATUS.
 
-# get_data validates attribute vectors before requesting data
+# indexed value helpers reject invalid positions
 
     Code
-      get_data("CPI", attributes = NA_character_)
+      dimension_value(dimension, "bad")
     Condition
       Error:
-      ! `attributes` must be a character vector.
+      ! Malformed SDMX response: The index for dimension `COUNTRY` must be a non-negative whole number.
 
 ---
 
     Code
-      get_data("CPI", attributes = list("STATUS"))
+      dimension_value(dimension, .Machine$integer.max)
     Condition
       Error:
-      ! `attributes` must be a character vector.
+      ! Malformed SDMX response: The index for dimension `COUNTRY` is too large.
+
+---
+
+    Code
+      decode_key(1L, list(dimension))
+    Condition
+      Error:
+      ! Malformed SDMX response: An indexed key is not one character value.
 

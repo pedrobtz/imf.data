@@ -224,14 +224,112 @@ validate_proxy_credentials <- function(username, password) {
   invisible(NULL)
 }
 
+# Splits a proxy URL into scheme, authority and the rest. The scheme is
+# optional: a bare "host:port" is an http:// proxy, as in curl and zuhttp.
+proxy_url_parts <- function(url) {
+  m <- regmatches(
+    url,
+    regexec(
+      "^(?:([A-Za-z][A-Za-z0-9+.-]*)://)?([^/?#]*)(.*)$",
+      url,
+      perl = TRUE
+    )
+  )[[1L]]
+  list(scheme = m[[2L]], authority = m[[3L]], rest = m[[4L]])
+}
+
+validate_proxy_url <- function(url) {
+  validate_scalar_character(url, "url")
+  parts <- proxy_url_parts(url)
+  if (nzchar(parts$scheme) && tolower(parts$scheme) != "http") {
+    stop(
+      sprintf(
+        "Only http:// proxies are supported, not %s://.",
+        parts$scheme
+      ),
+      call. = FALSE
+    )
+  }
+  host <- sub("^.*@", "", parts$authority)
+  if (!nzchar(host)) {
+    stop("`url` must name the proxy host.", call. = FALSE)
+  }
+  invisible(url)
+}
+
+validate_proxy_auth <- function(auth) {
+  if (!identical(auth, "basic")) {
+    stop(
+      sprintf(
+        paste0(
+          "Proxy authentication `auth = \"%s\"` is no longer supported; ",
+          "only \"basic\" is, since imf.data 0.3.0."
+        ),
+        auth
+      ),
+      call. = FALSE
+    )
+  }
+  invisible(auth)
+}
+
+# Percent-encodes every byte of the UTF-8 form of `x` that is not an RFC 3986
+# unreserved character, so `@`, `:`, `/` and `%` in a credential cannot end
+# the userinfo early. zuhttp decodes the userinfo before sending it.
+percent_encode <- function(x) {
+  codes <- as.integer(charToRaw(enc2utf8(x)))
+  unreserved <- c(48:57, 65:90, 97:122, utf8ToInt("-._~"))
+  out <- ifelse(
+    codes %in% unreserved,
+    vapply(codes, intToUtf8, character(1)),
+    sprintf("%%%02X", codes)
+  )
+  paste(out, collapse = "")
+}
+
+# The proxy URL zuhttp receives: credentials as userinfo, and `port` only
+# when the URL carries none, as curl treated a separate proxy port.
+proxy_url <- function(proxy) {
+  if (is.null(proxy)) {
+    return(NULL)
+  }
+  parts <- proxy_url_parts(proxy$url)
+  scheme <- if (nzchar(parts$scheme)) parts$scheme else "http"
+  authority <- parts$authority
+  has_port <- grepl(":[0-9]*$", sub("^.*@", "", authority))
+  if (!is.null(proxy$port) && !has_port) {
+    authority <- paste0(authority, ":", proxy$port)
+  }
+  if (!is.null(proxy$username)) {
+    authority <- paste0(
+      percent_encode(proxy$username),
+      ":",
+      percent_encode(proxy$password),
+      "@",
+      sub("^.*@", "", authority)
+    )
+  }
+  paste0(scheme, "://", authority, parts$rest)
+}
+
 proxy_summary <- function(proxy) {
   if (is.null(proxy)) {
     return(NULL)
   }
+  parts <- proxy_url_parts(proxy$url)
+  userinfo <- grepl("@", parts$authority, fixed = TRUE)
+  url <- proxy$url
+  if (userinfo) {
+    url <- paste0(
+      if (nzchar(parts$scheme)) paste0(parts$scheme, "://"),
+      sub("^.*@", "", parts$authority),
+      parts$rest
+    )
+  }
   list(
-    url = proxy$url,
+    url = url,
     port = proxy$port,
-    authenticated = !is.null(proxy$username),
+    authenticated = !is.null(proxy$username) || userinfo,
     auth = proxy$auth
   )
 }
@@ -239,16 +337,23 @@ proxy_summary <- function(proxy) {
 #' Configure an HTTP proxy
 #'
 #' Configure a proxy for all subsequent IMF API requests in the current R
-#' session. Credentials are kept in package-private session state, passed to
-#' [httr2::req_proxy()], and omitted from returned configuration summaries.
+#' session. Credentials are kept in package-private session state, sent to
+#' the proxy by the HTTP client, and omitted from returned configuration
+#' summaries.
 #'
 #' Standard proxy environment variables such as `HTTPS_PROXY`, `HTTP_PROXY`,
 #' and `NO_PROXY` continue to work when no package-specific proxy is set.
 #'
-#' @param url Proxy URL, including its scheme and hostname.
-#' @param port Optional proxy port.
+#' Requests go through [zuhttp](https://cran.r-project.org/package=zuhttp),
+#' which supports `http://` proxies with Basic authentication. HTTPS requests
+#' reach the API through the proxy's `CONNECT` tunnel; on macOS that needs
+#' macOS 14 or later.
+#'
+#' @param url Proxy URL: an `http://` URL or a bare `host` or `host:port`.
+#' @param port Optional proxy port, used when `url` does not give one.
 #' @param username,password Optional proxy credentials. Supply both or neither.
-#' @param auth Proxy authentication method supported by [httr2::req_proxy()].
+#' @param auth Proxy authentication method. Only `"basic"` is supported; the
+#'   other methods accepted before imf.data 0.3.0 raise an error.
 #'
 #' @return A redacted summary of the previous proxy configuration, invisibly.
 #' @export
@@ -275,10 +380,11 @@ set_imf_proxy <- function(
   password = NULL,
   auth = proxy_auth_methods
 ) {
-  validate_scalar_character(url, "url")
+  validate_proxy_url(url)
   validate_proxy_port(port)
   validate_proxy_credentials(username, password)
   auth <- match.arg(auth)
+  validate_proxy_auth(auth)
 
   previous <- imf_data_state$proxy
   imf_data_state$proxy <- list(
@@ -299,20 +405,12 @@ clear_imf_proxy <- function() {
   invisible(proxy_summary(previous))
 }
 
-apply_proxy <- function(req) {
-  proxy <- imf_data_state$proxy
-  if (is.null(proxy)) {
-    return(req)
-  }
-  do.call(httr2::req_proxy, c(list(req), proxy))
-}
-
 add_query <- function(req, query) {
   query <- query[!vapply(query, is.null, logical(1))]
   if (!length(query)) {
     return(req)
   }
-  do.call(httr2::req_url_query, c(list(req), query))
+  do.call(zuhttp::zu_query, c(list(req), query))
 }
 
 filter_query <- function(filters) {
@@ -329,7 +427,7 @@ filter_query <- function(filters) {
 
 sdmx_error_body <- function(resp) {
   body <- tryCatch(
-    httr2::resp_body_string(resp),
+    zuhttp::zu_resp_text(resp, on_invalid = "substitute"),
     error = function(cnd) ""
   )
   body <- trimws(gsub("[\r\n]+", " ", body))
@@ -338,13 +436,40 @@ sdmx_error_body <- function(resp) {
   } else {
     sprintf(
       "IMF API request failed with HTTP status %s.",
-      httr2::resp_status(resp)
+      zuhttp::zu_resp_status(resp)
     )
   }
 }
 
+# The client every request goes through. Built per call, so a proxy set with
+# set_imf_proxy() applies to the next request. Each attempt has 60 seconds;
+# the whole call, three attempts and their backoff, has 200. `max_body = Inf`
+# keeps the earlier behaviour of no cap on response size. Tests replace the
+# transport through `imf_data_state$transport`.
+sdmx_client <- function() {
+  args <- list(
+    user_agent = sprintf(
+      "imf.data/%s (https://github.com/pedrobtz/imf.data)",
+      utils::packageVersion("imf.data")
+    ),
+    timeout = 200,
+    retry = zuhttp::zu_retry(attempts = 3L, attempt_timeout = 60),
+    check = FALSE,
+    max_body = Inf,
+    proxy = proxy_url(imf_data_state$proxy)
+  )
+  if (!is.null(imf_data_state$transport)) {
+    args$transport <- imf_data_state$transport
+  }
+  do.call(zuhttp::zu_client, args)
+}
+
 sdmx_send <- function(req) {
-  httr2::req_perform(req)
+  resp <- zuhttp::zu_perform(req, client = sdmx_client())
+  if (zuhttp::zu_resp_status(resp) >= 400L) {
+    stop(sdmx_error_body(resp), call. = FALSE)
+  }
+  resp
 }
 
 sdmx_request <- function(path, format = c("json", "xml")) {
@@ -352,36 +477,41 @@ sdmx_request <- function(path, format = c("json", "xml")) {
   validate_scalar_character(path, "path")
   accept <- if (format == "json") "application/json" else "application/xml"
 
-  req <- httr2::request(sdmx_base_url)
-  req <- httr2::req_url_path_append(req, path)
-  req <- httr2::req_headers(req, Accept = accept)
-  req <- apply_proxy(req)
-  req <- httr2::req_user_agent(
-    req,
-    sprintf(
-      "imf.data/%s (https://github.com/pedrobtz/imf.data)",
-      utils::packageVersion("imf.data")
-    )
-  )
-  req <- httr2::req_timeout(req, seconds = 60)
-  req <- httr2::req_retry(
-    req,
-    max_tries = 3,
-    retry_on_failure = TRUE
-  )
-  httr2::req_error(req, body = sdmx_error_body)
+  req <- zuhttp::zu_request("GET", paste0(sdmx_base_url, "/", path))
+  zuhttp::zu_headers(req, Accept = accept)
+}
+
+# application/json, or any application/<type>+json, as httr2's check_type
+# accepted.
+is_json_type <- function(type) {
+  is.character(type) &&
+    length(type) == 1L &&
+    !is.na(type) &&
+    grepl("^application/([^;]+\\+)?json\\s*(;|$)", type, ignore.case = TRUE)
 }
 
 sdmx_perform <- function(req, format = c("json", "xml")) {
   format <- match.arg(format)
   resp <- sdmx_send(req)
-  if (httr2::resp_status(resp) == 204L) {
+  if (zuhttp::zu_resp_status(resp) == 204L) {
     return(NULL)
   }
   if (format == "xml") {
-    return(httr2::resp_body_string(resp))
+    return(zuhttp::zu_resp_text(resp))
   }
-  httr2::resp_body_json(resp, check_type = TRUE, simplifyVector = FALSE)
+  type <- zuhttp::zu_resp_header(resp, "Content-Type")
+  if (!is_json_type(type)) {
+    stop(
+      sprintf(
+        "IMF API returned content type '%s', not JSON.",
+        if (length(type) == 1L && !is.na(type)) type else ""
+      ),
+      call. = FALSE
+    )
+  }
+  # zujson directly, not zu_resp_json(): a session-wide zu_set_json_backend()
+  # must not change what this package returns.
+  zujson::json_parse(zuhttp::zu_resp_text(resp), simplify = FALSE)
 }
 
 #' Query structural metadata

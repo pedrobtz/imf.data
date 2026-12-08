@@ -1,5 +1,5 @@
 test_that("list_datasets returns a stable catalogue", {
-  vcr::use_cassette("list_datasets_imf_sta", {
+  use_cassette("list_datasets_imf_sta", {
     result <- list_datasets("IMF.STA")
   })
 
@@ -15,7 +15,7 @@ test_that("list_datasets returns a stable catalogue", {
 })
 
 test_that("list_dimensions resolves key order and codelists", {
-  vcr::use_cassette("list_dimensions_cpi", {
+  use_cassette("list_dimensions_cpi", {
     result <- list_dimensions("CPI")
   })
 
@@ -35,7 +35,7 @@ test_that("list_dimensions resolves key order and codelists", {
 })
 
 test_that("list_dimensions uses the DSD version linked by the dataflow", {
-  vcr::use_cassette("list_dimensions_cpi_version", {
+  use_cassette("list_dimensions_cpi_version", {
     result <- list_dimensions("CPI", version = "5.0.0")
   })
 
@@ -43,7 +43,7 @@ test_that("list_dimensions uses the DSD version linked by the dataflow", {
 })
 
 test_that("concept lookup follows the referenced concept scheme", {
-  vcr::use_cassette("resolve_dsd_cpi", {
+  use_cassette("resolve_dsd_cpi", {
     resolved <- resolve_dsd("CPI", "IMF.STA", "+")
   })
 
@@ -98,7 +98,7 @@ test_that("URN and concept helpers handle invalid and ranged identities", {
 })
 
 test_that("DSD resolution reports missing or malformed structures", {
-  vcr::use_cassette("list_dimensions_missing", {
+  use_cassette("list_dimensions_missing", {
     expect_snapshot(
       error = TRUE,
       list_dimensions("NOT_A_DATAFLOW")
@@ -121,7 +121,7 @@ test_that("dimension discovery returns typed empty results", {
   expect_equal(nrow(result), 0)
   expect_type(result$position, "integer")
 
-  vcr::use_cassette("resolve_dsd_cpi_unresolved", {
+  use_cassette("resolve_dsd_cpi_unresolved", {
     unresolved <- resolve_dsd("CPI", "IMF.STA", "+")
   })
   unresolved$concepts <- list()
@@ -130,7 +130,7 @@ test_that("dimension discovery returns typed empty results", {
 })
 
 test_that("list_dimension_values combines availability and labels", {
-  vcr::use_cassette("list_dimension_values_cpi_frequency", {
+  use_cassette("list_dimension_values_cpi_frequency", {
     result <- list_dimension_values(
       "CPI",
       "FREQUENCY",
@@ -180,14 +180,14 @@ test_that("codelist lookup handles missing resources", {
   result <- codelist_labels(NA_character_, NA_character_, NA_character_)
   expect_equal(nrow(result), 0)
 
-  vcr::use_cassette("codelist_missing", {
+  use_cassette("codelist_missing", {
     result <- codelist_labels("IMF", "NOT_A_CODELIST", "+")
   })
   expect_equal(nrow(result), 0)
 })
 
 test_that("list_dimension_values returns typed empty availability", {
-  vcr::use_cassette("list_dimension_values_empty", {
+  use_cassette("list_dimension_values_empty", {
     result <- list_dimension_values(
       "CPI",
       "FREQUENCY",
@@ -200,7 +200,7 @@ test_that("list_dimension_values returns typed empty availability", {
 })
 
 test_that("list_dimension_values rejects unknown dimensions", {
-  vcr::use_cassette("list_dimension_values_unknown", {
+  use_cassette("list_dimension_values_unknown", {
     expect_snapshot(
       error = TRUE,
       list_dimension_values("CPI", "NOT_A_DIMENSION")
@@ -383,7 +383,7 @@ test_that("parse_data_message combines multiple response structures", {
 })
 
 test_that("get_data returns a typed empty result", {
-  vcr::use_cassette("get_data_empty", {
+  use_cassette("get_data_empty", {
     expect_snapshot(
       result <- get_data(
         "CPI",
@@ -403,7 +403,7 @@ test_that("get_data returns a typed empty result", {
 })
 
 test_that("get_data validates requested attributes", {
-  vcr::use_cassette("get_data_unknown_attribute", {
+  use_cassette("get_data_unknown_attribute", {
     expect_snapshot(
       error = TRUE,
       get_data(
@@ -423,7 +423,7 @@ test_that("get_data validates requested attributes", {
 })
 
 test_that("get_data returns recorded tidy observations", {
-  vcr::use_cassette("get_data_cpi", {
+  use_cassette("get_data_cpi", {
     result <- get_data(
       "CPI",
       filters = list(

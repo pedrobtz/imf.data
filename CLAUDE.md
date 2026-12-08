@@ -28,8 +28,12 @@ text (XML), and a tidy layer (`list_datasets()`, `list_dimensions()`,
 `set_imf_proxy()` and `clear_imf_proxy()` configure an HTTP proxy for the
 session. Every call goes to the API; nothing is cached between calls.
 
-Deviation from the zero-dependency rule: runtime dependencies are `httr2`
-(>= 1.0.0) and `tibble`.
+Deviation from the zero-dependency rule: runtime dependencies are `tibble`,
+`zuhttp` (>= 0.1.1, HTTP) and `zujson` (>= 0.1.1, JSON). `zujson` is called
+directly rather than through `zuhttp::zu_resp_json()`, so a session-wide
+`zu_set_json_backend()` cannot change what the package returns; it parses
+exactly as `jsonlite::fromJSON(simplifyVector = FALSE)` did under httr2, and a
+test checks that on every cassette.
 
 There is no design or roadmap document and no `.agents/` directory. The
 exported docs, the two vignettes (`getting-started`, `migration`) and the
@@ -38,17 +42,13 @@ tests are the contract.
 ## Current state
 
 On CRAN as 0.2.0 (published 2026-07-06). `main` is the development version,
-`0.2.0.9000`, with no changes yet under its `NEWS.md` heading. Version 0.2.0
+`0.2.0.9000`, heading for 0.3.0. Version 0.2.0
 replaced the decommissioned IMF JSON API used by 0.1.x with SDMX 3.0, a
 breaking change; `vignettes/migration.Rmd` maps the old functions to the new
 ones.
 
 Gaps from the shared rules, as of 2026-11-11:
 
-- CI is not yet on `pedrobtz/r-actions`: `R-CMD-check.yaml` is the
-  hand-rolled r-lib template, so it does not count as the pre-submission
-  check. Issue [#23](https://github.com/pedrobtz/imf.data/issues/23) tracks
-  the move, and a coverage workflow with it.
 - No `cran-release.yaml`; the `.9000` bump was a hand-made pull request.
 - No `.agents/assurance.md`.
 - Errors are plain `stop(..., call. = FALSE)` and warnings plain `warning()`,
@@ -60,7 +60,8 @@ Gaps from the shared rules, as of 2026-11-11:
 ## Versions and dependents
 
 The current version's parent issue is
-[#21](https://github.com/pedrobtz/imf.data/issues/21), `v0.2.1`. The
+[#21](https://github.com/pedrobtz/imf.data/issues/21), `v0.3.0`: httr2
+replaced by zuhttp (#32) and CI moved to r-actions (#23). The
 `cran-release` reminder is
 [#20](https://github.com/pedrobtz/imf.data/issues/20). Sibling packages that
 depend on this one: none.
@@ -77,7 +78,8 @@ VCR_RECORD=all Rscript -e 'devtools::test()'     # re-record every cassette
 Any lint fails `lint.yaml`. Re-recording calls the live API.
 
 `VCR_RECORD` accepts `none` (the default), `once`, `new_episodes` or `all`.
-Recording needs network access to the IMF API; review the cassette diff
+The name is kept from when vcr did the recording; `helper-cassette.R` does it
+now. Recording needs network access to the IMF API; review the cassette diff
 before committing it.
 
 ## Architecture
@@ -88,11 +90,22 @@ Two R files, collated in a fixed order (`Collate:` in `DESCRIPTION`):
 - **`R/sdmx_api.R`, the raw layer.** Argument validators
   (`validate_scalar_character()`, `validate_choice()`, `validate_period()`,
   `validate_rfc3339()`, `validate_filters()` and the proxy validators), the
-  request builder `sdmx_request()` and `sdmx_perform()`. `sdmx_request()`
-  sets the `Accept` header, the proxy, a `imf.data/<version>` user agent, a
-  60-second timeout, three tries with retry on failure, and an error body
-  that surfaces the API's message. `sdmx_send()` is the one place a request
-  is performed. `sdmx_perform()` returns `NULL` for HTTP 204.
+  request builder `sdmx_request()` (URL and `Accept` header), the client
+  `sdmx_client()` and `sdmx_perform()`. `sdmx_client()` is built per call:
+  an `imf.data/<version>` user agent, 60 seconds per attempt and 200 for the
+  call, three attempts (`zu_retry()`), `check = FALSE`, `max_body = Inf`
+  (httr2 had no cap; zuhttp's default is 16 MiB) and the proxy from
+  `proxy_url()`. `sdmx_send()` is the one place a request is performed; it
+  turns a status of 400 or more into an error carrying the API's message.
+  `sdmx_perform()` returns `NULL` for HTTP 204 and refuses a JSON request
+  whose response is not `application/json` or `application/*+json`.
+- **Proxy.** zuhttp takes one proxy URL. `proxy_url()` builds it from the
+  `set_imf_proxy()` arguments: credentials percent-encoded into the userinfo,
+  `port` appended only when the URL has none (curl's rule). zuhttp supports
+  `http://` proxies with Basic authentication only, so the other `auth`
+  methods and schemes are refused when set. CRAN's macOS binaries of zuhttp
+  built on the 11 SDK refuse HTTPS through any proxy
+  ([zuhttp#365](https://github.com/pedrobtz/zuhttp/issues/365)).
 - **`R/imf_api.R`, the tidy layer.** `resolve_dsd()` follows a dataflow to
   its data structure definition (two `sdmx_structure()` calls, with
   `references = "datastructure"` then `"children"`). `codelist_labels()`
@@ -102,25 +115,30 @@ Two R files, collated in a fixed order (`Collate:` in `DESCRIPTION`):
   zero-based indices onto dimension and attribute values. Malformed input
   goes through `malformed_response()`.
 - **State.** `imf_data_state`, an environment in `R/sdmx_api.R`, holds the
-  proxy configuration and nothing else. Credentials stay there; the
+  proxy configuration, and in tests the transport `sdmx_client()` uses
+  (`imf_data_state$transport`, `NULL` meaning the network). Credentials stay there; the
   functions return only `proxy_summary()`, which redacts them.
 
 ## Invariants that are easy to break
 
-- **No network during checks.** Tests replay `vcr` cassettes from
-  `tests/fixtures/`. `tests/testthat/setup-vcr.R` forces `record = "none"`
-  whenever `_R_CHECK_PACKAGE_NAME_` is set or
+- **No network during checks.** Tests replay the vcr-format YAML cassettes
+  in `tests/fixtures/` through a zuhttp mock transport
+  (`tests/testthat/helper-cassette.R`). `cassette_record_mode()` returns
+  `"none"` whenever `_R_CHECK_PACKAGE_NAME_` is set or
   `_R_CHECK_CRAN_INCOMING_` is true, whatever `VCR_RECORD` says, and a test
-  asserts that an unmatched request fails with `vcr_unhandled`.
-  `cran-comments.md` promises CRAN this.
-- **Cassettes are matched on method and URI only.** A change to the query
-  string a function builds (parameter names, order, the `c[DIM]` filter
-  syntax, `ge:`/`le:` period bounds) breaks replay until the cassette is
-  re-recorded.
+  asserts that an unmatched request fails with
+  `imf_data_cassette_unhandled`. `cran-comments.md` promises CRAN this.
+- **Cassettes are matched on method and URI only.** The URI is compared
+  canonically (`cassette_key()`): percent-decoded, so vcr's `/%2B/%2A` and
+  zuhttp's `/+/*` match, but with a literal `+` in a query read as a space,
+  and parameters in order. A change to the query string a function builds
+  (parameter names, order, the `c[DIM]` filter syntax, `ge:`/`le:` period
+  bounds) breaks replay until the cassette is re-recorded.
 - **Proxy credentials never leave the package.** `set_imf_proxy()` and
-  `clear_imf_proxy()` return the redacted summary, and `setup-vcr.R` filters
-  `authorization` and `proxy-authorization` headers out of cassettes, along
-  with volatile response headers.
+  `clear_imf_proxy()` return the redacted summary, which also drops
+  credentials embedded in `url`. Recording stores no request headers, and
+  drops volatile response headers and the encoding headers of a body stored
+  decoded.
 - **SDMX-JSON indices are zero-based.** Series keys such as `"0:1"` and
   observation keys index into the structure's `values` lists, and
   `zero_based_position()` adds one and rejects anything that is not a
@@ -136,8 +154,15 @@ Two R files, collated in a fixed order (`Collate:` in `DESCRIPTION`):
 
 - `tests/testthat/test-sdmx-api.R` covers the raw layer and
   `tests/testthat/test-imf-api.R` the tidy layer. Each HTTP test wraps its
-  calls in `vcr::use_cassette("<name>", ...)`, with the cassette at
-  `tests/fixtures/<name>.yml`.
+  calls in `use_cassette("<name>", ...)` from `helper-cassette.R`, with the
+  cassette at `tests/fixtures/<name>.yml`. vcr cannot intercept zuhttp; the
+  helper reads vcr's format, including `raw_gzip` bodies.
+- `with_mock_api()` and `capture_request()` (same helper file) answer
+  requests from a function, for error, retry and content-type paths and for
+  asserting the request and client policy the transport receives.
+- `helper-proxy.R` starts a scripted HTTP proxy in a separate R process; a
+  test asserts the `CONNECT` line and the decoded Basic credentials it
+  receives. It is skipped on CRAN and on macOS (zuhttp#365).
 - `tests/testthat/helper-fixtures.R` provides `fixture_data_response()`, a
   hand-built SDMX-JSON data message (two series, one empty variant) for
   testing the parser without a cassette.
@@ -149,15 +174,18 @@ Two R files, collated in a fixed order (`Collate:` in `DESCRIPTION`):
 
 ## Continuous integration
 
-None of the workflows call `pedrobtz/r-actions` yet (see Current state).
-
-- `R-CMD-check.yaml`: the r-lib template matrix, macOS and Windows release
-  and Ubuntu devel, release and oldrel-1. No CRAN-like containers.
+- `R-CMD-check.yaml`: calls r-actions `r-cmd-check.yml@v1`, `profile: auto`
+  (quick on pull requests, full weekly on Saturday 05:17 UTC, on dispatch
+  and under `full-ci`), with the shared runners plus Windows R-devel.
+- `coverage.yaml`: r-actions `coverage.yml`, pinned by commit (it holds a
+  write token), Saturday 05:47 UTC.
+- `cran-checks.yaml`: r-actions `cran-checks.yml` and `cran-accepted.yml`,
+  daily.
 - `lint.yaml`: `lintr::lint_package()` with `LINTR_ERROR_ON_LINT=true`, so
   any lint fails. `.lintr` allows lines up to 120 characters, CamelCase or
   snake_case names, and drops `return_linter`; `R/imf_api.R` turns off
   `object_usage_linter` for the whole file.
-- `live-api-smoke.yaml`: weekly (Monday 06:17 UTC) and on dispatch, fetches
+- `live-api-smoke.yaml`: weekly (Saturday 05:32 UTC) and on dispatch, fetches
   the last two US CPI observations from the live API and checks their shape.
   It is the only place the real API is called.
 - `pkgdown.yaml`: the r-lib template, deploying to `gh-pages` with

@@ -7,7 +7,8 @@
 #
 # cran-accepted closes out a release once CRAN publishes the version in
 # CRAN-SUBMISSION: it merges the post-release pull request, closes the
-# v<version> issue and dates the next submission reminder. It writes
+# v<version> issue, dates the next submission reminder, and opens the next
+# version issue in a milestone due six weeks after publication. It writes
 # contents, so it is pinned by commit SHA.
 on:
   schedule:
@@ -23,7 +24,7 @@ jobs:
       issues: write
 
   cran-accepted:
-    uses: pedrobtz/r-actions/.github/workflows/cran-accepted.yml@e0f5a6f73e9113dea554684094f5775a0227608b # v1.52.0
+    uses: pedrobtz/r-actions/.github/workflows/cran-accepted.yml@fde9cb88b6e3831590bc2eae61b13a43df12cc2b # v1.54.0
     permissions:
       contents: write
       pull-requests: write

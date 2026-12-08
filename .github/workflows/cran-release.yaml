@@ -1,0 +1,20 @@
+# Tags each CRAN submission and opens the development-version bump.
+# Commit CRAN-SUBMISSION after `devtools::submit_cran()` (`just cran-submitted`);
+# that push is the whole release step: the tag (the bare version, `0.3.0`),
+# the GitHub release from NEWS.md, and the `post-release-<version>` pull
+# request that cran-accepted merges once CRAN publishes the version.
+# It writes contents, so it is pinned by commit SHA.
+on:
+  push:
+    paths: [CRAN-SUBMISSION]
+  workflow_dispatch:
+
+name: cran-release.yaml
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  cran-release:
+    uses: pedrobtz/r-actions/.github/workflows/cran-release.yml@fde9cb88b6e3831590bc2eae61b13a43df12cc2b # v1.54.0

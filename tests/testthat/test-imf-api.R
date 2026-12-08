@@ -142,6 +142,46 @@ test_that("list_dimension_values combines availability and labels", {
   expect_true(all(is.na(result$name)))
 })
 
+test_that("list_dimension_values labels each code from its codelist (#41)", {
+  use_cassette("list_dimension_values_cpi_transformation", {
+    result <- list_dimension_values(
+      "CPI",
+      "TYPE_OF_TRANSFORMATION",
+      filters = list(COUNTRY = "USA")
+    )
+  })
+
+  # The oracle is the CL_CPI_TYPE_OF_TRANSFORMATION codelist in the
+  # cassette, whose order differs from the availability's.
+  expect_identical(
+    result$code,
+    c(
+      "IX",
+      "POP_PCH_PA_PT",
+      "SRP_IX",
+      "SRP_POP_PCH_PA_PT",
+      "SRP_YOY_PCH_PA_PT",
+      "WGT",
+      "WGT_PT",
+      "YOY_PCH_PA_PT"
+    )
+  )
+  expect_false(anyNA(result$name))
+  expect_false(anyNA(result$description))
+  labels <- stats::setNames(result$name, result$code)
+  expect_identical(labels[["IX"]], "Index")
+  expect_identical(labels[["WGT"]], "Weight")
+  expect_identical(labels[["WGT_PT"]], "Weight, Percent")
+  expect_identical(
+    labels[["YOY_PCH_PA_PT"]],
+    "Period average, Year-over-year (YOY) percent change"
+  )
+  expect_match(
+    result$description[result$code == "WGT"],
+    "^Weight refers to a numerical value assigned to each observation"
+  )
+})
+
 test_that("availability parsing skips incomplete regions and duplicates", {
   response <- list(
     data = list(
@@ -402,6 +442,21 @@ test_that("get_data returns a typed empty result", {
   expect_type(result$OBS_VALUE, "double")
 })
 
+test_that("get_data warns and returns a typed empty result on HTTP 204 (#40)", {
+  expect_snapshot(
+    result <- with_mock_api(
+      function(req) zuhttp::zu_response(204L),
+      get_data("CPI", filters = list(COUNTRY = "USA"))
+    )
+  )
+
+  expect_s3_class(result, "tbl_df")
+  expect_identical(nrow(result), 0L)
+  expect_identical(names(result), c("TIME_PERIOD", "OBS_VALUE"))
+  expect_type(result$TIME_PERIOD, "character")
+  expect_type(result$OBS_VALUE, "double")
+})
+
 test_that("get_data validates requested attributes", {
   use_cassette("get_data_unknown_attribute", {
     expect_snapshot(
@@ -453,7 +508,13 @@ test_that("get_data returns recorded tidy observations", {
     )
   )
   expect_identical(result$COUNTRY, c("USA", "USA"))
-  expect_true(all(is.finite(result$OBS_VALUE)))
+  # The cassette's observations "0" and "1": zero-based positions in the
+  # TIME_PERIOD values, and the measure as the API wrote it.
+  expect_identical(result$TIME_PERIOD, c("2026-M04", "2026-M05"))
+  expect_identical(
+    result$OBS_VALUE,
+    as.numeric(c("152.7225866809138", "153.6870200476484"))
+  )
 })
 
 test_that("get_data validates attribute vectors before requesting data", {

@@ -22,3 +22,4 @@
 ^\.worktrees$
 ^CLAUDE\.md$
 ^AGENTS\.md$
+^tools$

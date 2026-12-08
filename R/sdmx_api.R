@@ -50,15 +50,6 @@ structure_types <- c(
 
 query_contexts <- c("dataflow", "datastructure", "provisionagreement", "*")
 
-proxy_auth_methods <- c(
-  "basic",
-  "digest",
-  "digest_ie",
-  "gssnegotiate",
-  "ntlm",
-  "any"
-)
-
 validate_scalar_character <- function(x, name, allow_null = FALSE) {
   if (allow_null && is.null(x)) {
     return(invisible(x))
@@ -66,6 +57,25 @@ validate_scalar_character <- function(x, name, allow_null = FALSE) {
   if (!is.character(x) || length(x) != 1L || is.na(x) || !nzchar(x)) {
     stop(
       sprintf("`%s` must be one non-empty character value.", name),
+      call. = FALSE
+    )
+  }
+  invisible(x)
+}
+
+# A value pasted into the URL path: an SDMX id, version or key. Letters,
+# digits and `_ @ $ . + * ~ , -`, the characters SDMX ids, versions ("1.0+.0",
+# "~") and keys ("USA+CAN.CPI.*") use; nothing that could start a query or a
+# fragment, end the segment, or be sent unencoded. A segment of dots alone
+# would move up the path.
+validate_path_part <- function(x, name) {
+  validate_scalar_character(x, name)
+  if (!grepl("^[A-Za-z0-9_@$.+*~,-]+$", x) || grepl("^[.]+$", x)) {
+    stop(
+      sprintf(
+        "`%s` may contain only letters, digits and `_ @ $ . + * ~ , -`.",
+        name
+      ),
       call. = FALSE
     )
   }
@@ -224,46 +234,88 @@ validate_proxy_credentials <- function(username, password) {
   invisible(NULL)
 }
 
-# Splits a proxy URL into scheme, authority and the rest. The scheme is
-# optional: a bare "host:port" is an http:// proxy, as in curl and zuhttp.
-proxy_url_parts <- function(url) {
-  m <- regmatches(
+# Splits a proxy URL into scheme, userinfo, host, port and the rest, and
+# refuses one zuhttp could not use, so the error comes from set_imf_proxy()
+# rather than from the next request. The scheme is optional: a bare
+# "host:port" is an http:// proxy. Userinfo runs to the last "@"; it must be
+# percent-encoded, so a raw "@", "/", "?" or "#" in it is refused rather than
+# guessed at.
+parse_proxy_url <- function(url) {
+  validate_scalar_character(url, "url")
+  groups <- regmatches(
     url,
+    regexec("^(?:([A-Za-z][A-Za-z0-9+.-]*)://)?(.*)$", url, perl = TRUE)
+  )[[1L]]
+  scheme <- groups[[2L]]
+  rest <- groups[[3L]]
+  if (nzchar(scheme) && tolower(scheme) != "http") {
+    stop(
+      sprintf("`url` must be an http:// proxy URL, not %s://.", scheme),
+      call. = FALSE
+    )
+  }
+
+  userinfo <- NULL
+  at <- regexpr("@[^@]*$", rest)
+  if (at > 0L) {
+    userinfo <- substr(rest, 1L, at - 1L)
+    rest <- substr(rest, at + 1L, nchar(rest))
+    malformed <- grepl("[@/?#[:space:]]", userinfo) ||
+      grepl("%(?![0-9A-Fa-f]{2})", userinfo, perl = TRUE)
+    if (malformed) {
+      stop(
+        paste0(
+          "Credentials in `url` must be percent-encoded; ",
+          "or pass them as `username` and `password`."
+        ),
+        call. = FALSE
+      )
+    }
+  }
+
+  groups <- regmatches(
+    rest,
     regexec(
-      "^(?:([A-Za-z][A-Za-z0-9+.-]*)://)?([^/?#]*)(.*)$",
-      url,
+      "^(\\[[0-9A-Fa-f:.]+\\]|[A-Za-z0-9._-]+)(?::([0-9]*))?([/?#].*)?$",
+      rest,
       perl = TRUE
     )
   )[[1L]]
-  list(scheme = m[[2L]], authority = m[[3L]], rest = m[[4L]])
-}
-
-validate_proxy_url <- function(url) {
-  validate_scalar_character(url, "url")
-  parts <- proxy_url_parts(url)
-  if (nzchar(parts$scheme) && tolower(parts$scheme) != "http") {
+  if (!length(groups)) {
     stop(
-      sprintf(
-        "Only http:// proxies are supported, not %s://.",
-        parts$scheme
+      paste0(
+        "`url` must name the proxy host, optionally with a port: ",
+        "`host`, `host:port` or `[IPv6 address]:port`."
       ),
       call. = FALSE
     )
   }
-  host <- sub("^.*@", "", parts$authority)
-  if (!nzchar(host)) {
-    stop("`url` must name the proxy host.", call. = FALSE)
+  port <- groups[[3L]]
+  if (nzchar(port)) {
+    number <- suppressWarnings(as.numeric(port))
+    if (number < 1 || number > 65535) {
+      stop(
+        "The port in `url` must be a whole number between 1 and 65535.",
+        call. = FALSE
+      )
+    }
   }
-  invisible(url)
+  list(
+    userinfo = userinfo,
+    host = groups[[2L]],
+    port = if (nzchar(port)) as.integer(port) else NULL,
+    rest = groups[[4L]]
+  )
 }
 
 validate_proxy_auth <- function(auth) {
+  validate_scalar_character(auth, "auth")
   if (!identical(auth, "basic")) {
     stop(
       sprintf(
         paste0(
-          "Proxy authentication `auth = \"%s\"` is no longer supported; ",
-          "only \"basic\" is, since imf.data 0.3.0."
+          "`auth` must be \"basic\"; \"%s\" is not supported since ",
+          "imf.data 0.3.0, which sends Basic credentials only."
         ),
         auth
       ),
@@ -274,62 +326,66 @@ validate_proxy_auth <- function(auth) {
 }
 
 # Percent-encodes every byte of the UTF-8 form of `x` that is not an RFC 3986
-# unreserved character, so `@`, `:`, `/` and `%` in a credential cannot end
-# the userinfo early. zuhttp decodes the userinfo before sending it.
+# unreserved character, so "@", ":", "/" and "%" in a credential cannot end
+# the userinfo early. Byte by byte, so the result does not depend on the
+# session's locale.
 percent_encode <- function(x) {
   codes <- as.integer(charToRaw(enc2utf8(x)))
   unreserved <- c(48:57, 65:90, 97:122, utf8ToInt("-._~"))
-  out <- ifelse(
-    codes %in% unreserved,
-    vapply(codes, intToUtf8, character(1)),
-    sprintf("%%%02X", codes)
-  )
+  out <- sprintf("%%%02X", codes)
+  keep <- codes %in% unreserved
+  out[keep] <- vapply(codes[keep], intToUtf8, character(1))
   paste(out, collapse = "")
 }
 
-# The proxy URL zuhttp receives: credentials as userinfo, and `port` only
-# when the URL carries none, as curl treated a separate proxy port.
+# Rebuilds a parsed proxy URL; `userinfo = NULL` leaves credentials out.
+format_proxy_url <- function(
+  parts,
+  userinfo = parts$userinfo,
+  port = parts$port
+) {
+  paste0(
+    "http://",
+    if (!is.null(userinfo)) paste0(userinfo, "@"),
+    parts$host,
+    if (!is.null(port)) paste0(":", port),
+    parts$rest
+  )
+}
+
+# The proxy URL zuhttp receives: credentials from `username` and `password`
+# percent-encoded into the userinfo (they replace any in `url`), and `port`
+# only when `url` gives none.
 proxy_url <- function(proxy) {
   if (is.null(proxy)) {
     return(NULL)
   }
-  parts <- proxy_url_parts(proxy$url)
-  scheme <- if (nzchar(parts$scheme)) parts$scheme else "http"
-  authority <- parts$authority
-  has_port <- grepl(":[0-9]*$", sub("^.*@", "", authority))
-  if (!is.null(proxy$port) && !has_port) {
-    authority <- paste0(authority, ":", proxy$port)
-  }
+  parts <- parse_proxy_url(proxy$url)
+  userinfo <- parts$userinfo
   if (!is.null(proxy$username)) {
-    authority <- paste0(
+    userinfo <- paste0(
       percent_encode(proxy$username),
       ":",
-      percent_encode(proxy$password),
-      "@",
-      sub("^.*@", "", authority)
+      percent_encode(proxy$password)
     )
   }
-  paste0(scheme, "://", authority, parts$rest)
+  format_proxy_url(
+    parts,
+    userinfo = userinfo,
+    port = if (is.null(parts$port)) proxy$port else parts$port
+  )
 }
 
 proxy_summary <- function(proxy) {
   if (is.null(proxy)) {
     return(NULL)
   }
-  parts <- proxy_url_parts(proxy$url)
-  userinfo <- grepl("@", parts$authority, fixed = TRUE)
-  url <- proxy$url
-  if (userinfo) {
-    url <- paste0(
-      if (nzchar(parts$scheme)) paste0(parts$scheme, "://"),
-      sub("^.*@", "", parts$authority),
-      parts$rest
-    )
-  }
+  parts <- parse_proxy_url(proxy$url)
   list(
-    url = url,
-    port = proxy$port,
-    authenticated = !is.null(proxy$username) || userinfo,
+    url = format_proxy_url(parts, userinfo = NULL),
+    # The port the proxy is reached on: the URL's, when it has one.
+    port = if (is.null(parts$port)) proxy$port else parts$port,
+    authenticated = !is.null(proxy$username) || !is.null(parts$userinfo),
     auth = proxy$auth
   )
 }
@@ -341,12 +397,16 @@ proxy_summary <- function(proxy) {
 #' the proxy by the HTTP client, and omitted from returned configuration
 #' summaries.
 #'
-#' Standard proxy environment variables such as `HTTPS_PROXY`, `HTTP_PROXY`,
-#' and `NO_PROXY` continue to work when no package-specific proxy is set.
-#'
 #' Requests go through [zuhttp](https://cran.r-project.org/package=zuhttp),
 #' which supports `http://` proxies with Basic authentication. HTTPS requests
 #' reach the API through the proxy's `CONNECT` tunnel.
+#'
+#' When no proxy is set here, zuhttp reads the proxy environment variables
+#' (`https_proxy` or `HTTPS_PROXY`, `all_proxy` or `ALL_PROXY`, and `no_proxy`
+#' or `NO_PROXY`). The proxy they name must be an `http://` proxy too; an
+#' `https://` or `socks5://` one makes every request fail. A proxy set with
+#' `set_imf_proxy()` takes precedence over them, and `NO_PROXY` is then not
+#' consulted. The macOS limitation below applies to either.
 #'
 #' @section macOS:
 #' On macOS, HTTPS through a proxy needs macOS 14 or later and a zuhttp built
@@ -358,10 +418,14 @@ proxy_summary <- function(proxy) {
 #' Windows and Linux, this does not apply.
 #'
 #' @param url Proxy URL: an `http://` URL or a bare `host` or `host:port`.
+#'   Credentials in it must be percent-encoded; `username` and `password`
+#'   need no encoding.
 #' @param port Optional proxy port, used when `url` does not give one.
 #' @param username,password Optional proxy credentials. Supply both or neither.
-#' @param auth Proxy authentication method. Only `"basic"` is supported; the
-#'   other methods accepted before imf.data 0.3.0 raise an error.
+#' @param auth Proxy authentication method. Only `"basic"` is supported. The
+#'   other methods httr2 offered before imf.data 0.3.0 (`"digest"`, `"ntlm"`
+#'   and others) raise an error rather than fall back to Basic, which would
+#'   send the credentials in clear to a proxy that asked for another scheme.
 #'
 #' @return A redacted summary of the previous proxy configuration, invisibly.
 #' @export
@@ -386,12 +450,11 @@ set_imf_proxy <- function(
   port = NULL,
   username = NULL,
   password = NULL,
-  auth = proxy_auth_methods
+  auth = "basic"
 ) {
-  validate_proxy_url(url)
+  parse_proxy_url(url)
   validate_proxy_port(port)
   validate_proxy_credentials(username, password)
-  auth <- match.arg(auth)
   validate_proxy_auth(auth)
 
   previous <- imf_data_state$proxy
@@ -433,37 +496,64 @@ filter_query <- function(filters) {
   values
 }
 
+# The error for an HTTP status of 400 or more: the status, then the API's
+# message on one line, cut at `sdmx_error_chars` characters.
+sdmx_error_chars <- 500L
+
 sdmx_error_body <- function(resp) {
+  status <- zuhttp::zu_resp_status(resp)
   body <- tryCatch(
     zuhttp::zu_resp_text(resp, on_invalid = "substitute"),
     error = function(cnd) ""
   )
   body <- trimws(gsub("[\r\n]+", " ", body))
+  if (nchar(body) > sdmx_error_chars) {
+    body <- paste0(substr(body, 1L, sdmx_error_chars), "...")
+  }
   if (nzchar(body)) {
-    sprintf("IMF API request failed: %s", body)
+    sprintf("IMF API request failed (HTTP %d): %s", status, body)
   } else {
-    sprintf(
-      "IMF API request failed with HTTP status %s.",
-      zuhttp::zu_resp_status(resp)
-    )
+    sprintf("IMF API request failed (HTTP %d).", status)
   }
 }
 
-# The client every request goes through. Built per call, so a proxy set with
-# set_imf_proxy() applies to the next request. Each attempt has 60 seconds;
-# the whole call, three attempts and their backoff, has 200. `max_body = Inf`
-# keeps the earlier behaviour of no cap on response size. Tests replace the
+# A request makes at most `sdmx_attempts` attempts of `sdmx_attempt_timeout`
+# seconds each, within `sdmx_timeout` seconds for the whole call.
+sdmx_attempts <- 3L
+sdmx_attempt_timeout <- 60
+sdmx_timeout <- 200
+
+# Failures zuhttp's own retry leaves alone but that are worth another
+# attempt of a GET: a response cut off mid-headers or mid-body, and a
+# compressed body cut off before it decodes. zuhttp already retries a
+# connection closed before any response (`zu_io_error`), DNS, connect and
+# timeout errors, so they are not repeated here.
+sdmx_transient_errors <- c("zu_http_parse_error", "zu_body_decode_error")
+
+sdmx_retry_wait <- function(attempt) {
+  2^(attempt - 1L)
+}
+
+# The client every request goes through, built per call so that a proxy set
+# with set_imf_proxy() applies to the next request. zuhttp retries statuses
+# 408, 429 and 5xx and failed connections itself. `max_body = Inf`: no cap on
+# response size. `pool = NULL`: one connection per request, closed when it
+# ends, so no idle socket waits for the garbage collector. Tests replace the
 # transport through `imf_data_state$transport`.
-sdmx_client <- function() {
+sdmx_client <- function(timeout = sdmx_timeout) {
   args <- list(
     user_agent = sprintf(
       "imf.data/%s (https://github.com/pedrobtz/imf.data)",
       utils::packageVersion("imf.data")
     ),
-    timeout = 200,
-    retry = zuhttp::zu_retry(attempts = 3L, attempt_timeout = 60),
+    timeout = timeout,
+    retry = zuhttp::zu_retry(
+      attempts = sdmx_attempts,
+      attempt_timeout = sdmx_attempt_timeout
+    ),
     check = FALSE,
     max_body = Inf,
+    pool = NULL,
     proxy = proxy_url(imf_data_state$proxy)
   )
   if (!is.null(imf_data_state$transport)) {
@@ -472,8 +562,36 @@ sdmx_client <- function() {
   do.call(zuhttp::zu_client, args)
 }
 
+# Sys.sleep(), behind a binding the tests can replace.
+sdmx_sleep <- function(seconds) Sys.sleep(seconds)
+
+# The one place a request is performed. A transient failure (see
+# `sdmx_transient_errors`) is tried again, up to `sdmx_attempts` attempts in
+# all, within what is left of `sdmx_timeout`.
 sdmx_send <- function(req) {
-  resp <- zuhttp::zu_perform(req, client = sdmx_client())
+  started <- Sys.time()
+  attempt <- 1L
+  repeat {
+    left <- sdmx_timeout -
+      as.numeric(difftime(Sys.time(), started, units = "secs"))
+    resp <- tryCatch(
+      zuhttp::zu_perform(req, client = sdmx_client(timeout = left)),
+      error = function(cnd) {
+        retry <- attempt < sdmx_attempts &&
+          inherits(cnd, sdmx_transient_errors) &&
+          left > sdmx_retry_wait(attempt)
+        if (!retry) {
+          stop(cnd)
+        }
+        cnd
+      }
+    )
+    if (!inherits(resp, "condition")) {
+      break
+    }
+    sdmx_sleep(sdmx_retry_wait(attempt))
+    attempt <- attempt + 1L
+  }
   if (zuhttp::zu_resp_status(resp) >= 400L) {
     stop(sdmx_error_body(resp), call. = FALSE)
   }
@@ -489,8 +607,8 @@ sdmx_request <- function(path, format = c("json", "xml")) {
   zuhttp::zu_headers(req, Accept = accept)
 }
 
-# application/json, or any application/<type>+json, as httr2's check_type
-# accepted.
+# application/json or application/<type>+json, with or without parameters,
+# in any case.
 is_json_type <- function(type) {
   is.character(type) &&
     length(type) == 1L &&
@@ -511,8 +629,8 @@ sdmx_perform <- function(req, format = c("json", "xml")) {
   if (!is_json_type(type)) {
     stop(
       sprintf(
-        "IMF API returned content type '%s', not JSON.",
-        if (length(type) == 1L && !is.na(type)) type else ""
+        "IMF API returned content type %s, not JSON.",
+        if (length(type)) paste0("'", type, "'", collapse = ", ") else "<none>"
       ),
       call. = FALSE
     )
@@ -554,9 +672,9 @@ sdmx_structure <- function(
   format = c("json", "xml")
 ) {
   validate_choice(structure_type, structure_types, "structure_type")
-  validate_scalar_character(agency_id, "agency_id")
-  validate_scalar_character(resource_id, "resource_id")
-  validate_scalar_character(version, "version")
+  validate_path_part(agency_id, "agency_id")
+  validate_path_part(resource_id, "resource_id")
+  validate_path_part(version, "version")
   validate_scalar_character(detail, "detail", allow_null = TRUE)
   validate_scalar_character(references, "references", allow_null = TRUE)
   format <- match.arg(format)
@@ -624,10 +742,10 @@ sdmx_data <- function(
   measures = "all",
   format = c("json", "xml")
 ) {
-  validate_scalar_character(dataflow, "dataflow")
-  validate_scalar_character(key, "key")
-  validate_scalar_character(agency_id, "agency_id")
-  validate_scalar_character(version, "version")
+  validate_path_part(dataflow, "dataflow")
+  validate_path_part(key, "key")
+  validate_path_part(agency_id, "agency_id")
+  validate_path_part(version, "version")
   validate_choice(context, query_contexts, "context")
   validate_filters(filters)
   validate_period(start_period, "start_period")
@@ -700,11 +818,11 @@ sdmx_availability <- function(
   references = "none",
   format = c("json", "xml")
 ) {
-  validate_scalar_character(dataflow, "dataflow")
-  validate_scalar_character(key, "key")
-  validate_scalar_character(component_id, "component_id")
-  validate_scalar_character(agency_id, "agency_id")
-  validate_scalar_character(version, "version")
+  validate_path_part(dataflow, "dataflow")
+  validate_path_part(key, "key")
+  validate_path_part(component_id, "component_id")
+  validate_path_part(agency_id, "agency_id")
+  validate_path_part(version, "version")
   validate_choice(context, query_contexts, "context")
   validate_filters(filters)
   validate_scalar_character(references, "references")
@@ -753,9 +871,9 @@ sdmx_metadata <- function(
   detail = c("allstubs", "full"),
   format = c("json", "xml")
 ) {
-  validate_scalar_character(provider_id, "provider_id")
-  validate_scalar_character(metadataset_id, "metadataset_id")
-  validate_scalar_character(version, "version")
+  validate_path_part(provider_id, "provider_id")
+  validate_path_part(metadataset_id, "metadataset_id")
+  validate_path_part(version, "version")
   detail <- match.arg(detail)
   format <- match.arg(format)
 

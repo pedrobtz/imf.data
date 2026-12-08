@@ -1,58 +1,34 @@
-# unsupported proxy schemes and auth methods are refused
+# malformed proxy URLs are refused when set (#35)
 
     Code
       set_imf_proxy("https://proxy.example.com")
     Condition
       Error:
-      ! Only http:// proxies are supported, not https://.
+      ! `url` must be an http:// proxy URL, not https://.
 
 ---
 
     Code
-      set_imf_proxy("socks5://proxy.example.com")
+      set_imf_proxy("proxy:abc")
     Condition
       Error:
-      ! Only http:// proxies are supported, not socks5://.
+      ! `url` must name the proxy host, optionally with a port: `host`, `host:port` or `[IPv6 address]:port`.
 
 ---
 
     Code
-      set_imf_proxy("http://")
+      set_imf_proxy("http://proxy:65536")
     Condition
       Error:
-      ! `url` must name the proxy host.
+      ! The port in `url` must be a whole number between 1 and 65535.
 
 ---
 
     Code
-      set_imf_proxy("http://proxy.example.com", auth = "ntlm")
+      set_imf_proxy("http://u:p%zz@proxy")
     Condition
       Error:
-      ! Proxy authentication `auth = "ntlm"` is no longer supported; only "basic" is, since imf.data 0.3.0.
-
-# proxy configuration validates credentials and ports
-
-    Code
-      set_imf_proxy("http://proxy.example.com", port = 70000)
-    Condition
-      Error:
-      ! `port` must be a whole number between 1 and 65535.
-
----
-
-    Code
-      set_imf_proxy("http://proxy.example.com", username = "proxy-user")
-    Condition
-      Error:
-      ! `username` and `password` must be supplied together.
-
----
-
-    Code
-      set_imf_proxy("http://proxy.example.com", auth = "bearer")
-    Condition
-      Error in `match.arg()`:
-      ! 'arg' should be one of "basic", "digest", "digest_ie", "gssnegotiate", "ntlm", "any"
+      ! Credentials in `url` must be percent-encoded; or pass them as `username` and `password`.
 
 # request validation covers malformed scalar and filter inputs
 
@@ -110,38 +86,29 @@
       Error:
       ! `include_history` must be TRUE or FALSE.
 
-# JSON responses must carry a JSON content type
+# proxy credentials come in pairs
 
     Code
-      with_mock_api(reply("text/html"), sdmx_data("CPI"))
+      set_imf_proxy("http://proxy.example.com", username = "proxy-user")
     Condition
       Error:
-      ! IMF API returned content type 'text/html', not JSON.
+      ! `username` and `password` must be supplied together.
 
----
+# proxy ports are whole numbers from 1 to 65535 (#38)
 
     Code
-      with_mock_api(reply("application/jsonp"), sdmx_data("CPI"))
+      set_imf_proxy("http://proxy.example.com", port = 70000)
     Condition
       Error:
-      ! IMF API returned content type 'application/jsonp', not JSON.
+      ! `port` must be a whole number between 1 and 65535.
 
----
+# auth methods other than Basic are refused (#49)
 
     Code
-      with_mock_api(reply("text/json"), sdmx_data("CPI"))
+      set_imf_proxy("http://proxy.example.com", auth = "ntlm")
     Condition
       Error:
-      ! IMF API returned content type 'text/json', not JSON.
-
----
-
-    Code
-      with_mock_api(function(req) zuhttp::zu_response(200L, body = "{}"), sdmx_data(
-        "CPI"))
-    Condition
-      Error:
-      ! IMF API returned content type '', not JSON.
+      ! `auth` must be "basic"; "ntlm" is not supported since imf.data 0.3.0, which sends Basic credentials only.
 
 # raw client validation is informative
 
@@ -198,4 +165,61 @@
     Condition
       Error:
       ! Every element of `filters` must have a dimension name.
+
+# JSON responses must carry a JSON content type
+
+    Code
+      with_mock_api(reply("text/html"), sdmx_data("CPI"))
+    Condition
+      Error:
+      ! IMF API returned content type 'text/html', not JSON.
+
+---
+
+    Code
+      with_mock_api(reply("application/jsonp"), sdmx_data("CPI"))
+    Condition
+      Error:
+      ! IMF API returned content type 'application/jsonp', not JSON.
+
+---
+
+    Code
+      with_mock_api(reply("text/json"), sdmx_data("CPI"))
+    Condition
+      Error:
+      ! IMF API returned content type 'text/json', not JSON.
+
+---
+
+    Code
+      with_mock_api(function(req) zuhttp::zu_response(200L, body = "{}"), sdmx_data(
+        "CPI"))
+    Condition
+      Error:
+      ! IMF API returned content type <none>, not JSON.
+
+# path parts are restricted to SDMX identifier characters (#48)
+
+    Code
+      sdmx_data("../CPI")
+    Condition
+      Error:
+      ! `dataflow` may contain only letters, digits and `_ @ $ . + * ~ , -`.
+
+---
+
+    Code
+      sdmx_structure(agency_id = "IMF/STA")
+    Condition
+      Error:
+      ! `agency_id` may contain only letters, digits and `_ @ $ . + * ~ , -`.
+
+---
+
+    Code
+      sdmx_metadata(provider_id = "IMF?x")
+    Condition
+      Error:
+      ! `provider_id` may contain only letters, digits and `_ @ $ . + * ~ , -`.
 

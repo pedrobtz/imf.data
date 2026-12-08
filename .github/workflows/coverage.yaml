@@ -37,3 +37,7 @@ jobs:
     uses: pedrobtz/r-actions/.github/workflows/coverage.yml@a238a7766e215a121f7cdc874390f9570aff275e # v1.53.0
     permissions:
       contents: write
+    with:
+      # A little under the current figure (97.8% at 0.3.0), so a change that
+      # drops coverage goes red instead of moving a badge.
+      fail-under: 95

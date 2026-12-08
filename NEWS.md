@@ -1,30 +1,57 @@
-# imf.data (development version)
+# imf.data 0.3.0
 
 ## Breaking changes
 
 * HTTP requests now go through [zuhttp](https://cran.r-project.org/package=zuhttp),
-  a minimal client on the system's own TLS stack, instead of httr2 (#32).
-  Results are unchanged; what differs is around the edges:
+  a minimal client on the system's own TLS stack, instead of httr2, and JSON
+  is parsed with zujson instead of jsonlite (#32). The data returned is
+  unchanged. What differs is around the edges:
   * `set_imf_proxy()` supports `http://` proxies with Basic authentication
     only. `auth = "digest"`, `"digest_ie"`, `"gssnegotiate"`, `"ntlm"` and
-    `"any"` now raise an error, as do `https://` and `socks5://` proxy URLs.
-    On macOS, HTTPS through a proxy currently fails with CRAN's zuhttp
-    binaries for Intel Macs and for every Mac on R-oldrel; installing zuhttp
-    from source avoids it (see `?set_imf_proxy`,
+    `"any"` now raise an error, as do `https://` and `socks5://` proxy URLs
+    (#49). A proxy taken from the environment (`HTTPS_PROXY`, `ALL_PROXY`)
+    must be an `http://` proxy too; any other makes every request fail.
+  * With `set_imf_proxy()`, `NO_PROXY` is no longer consulted.
+  * On macOS, HTTPS through a proxy, whether set with `set_imf_proxy()` or
+    taken from the environment, currently fails with CRAN's zuhttp binaries
+    for Intel Macs and for every Mac on R-oldrel; installing zuhttp from
+    source avoids it (see `?set_imf_proxy`,
     [zuhttp#365](https://github.com/pedrobtz/zuhttp/issues/365)).
-  * An HTTP error from the API is now a plain error carrying the API's
-    message, not an `httr2_http_<status>` condition. Network failures raise
-    zuhttp's classed conditions (`zu_error`).
-  * The 60-second timeout is now per attempt, with 200 seconds for the whole
-    call across its three attempts.
+  * An HTTP error from the API is now a plain error carrying the status and
+    the API's message, not an `httr2_http_<status>` condition (#45). Network
+    failures raise zuhttp's classed conditions (`zu_error`).
+  * Statuses 408, 429, 500, 502, 503 and 504 are retried (httr2 retried 429
+    and 503), and a `Retry-After` of up to 60 seconds is honoured. The
+    60-second timeout is now per attempt, with 200 seconds for the whole call
+    across its three attempts.
+  * Responses are requested with `Accept-Encoding: gzip` only, and a gzip
+    body that inflates more than 1000-fold is refused.
+  * A few JSON inputs that jsonlite accepted are now errors: nesting deeper
+    than 1000 levels, `\u0000` in a string, and lone UTF-16 surrogates. The
+    IMF API sends none of them.
+* `set_imf_proxy()` now checks the whole proxy URL when it is set, rather
+  than at the first request: a host is required, a port must be a whole
+  number from 1 to 65535 (in `url` or in `port`), and credentials in `url`
+  must be percent-encoded (#35, #38).
+* Identifiers that go into the request path (`dataflow`, `agency_id`,
+  `resource_id`, `version`, `key`, `component_id`, `provider_id`,
+  `metadataset_id`) may contain only letters, digits and `_ @ $ . + * ~ , -`;
+  anything else, such as `/`, `?` or `..`, is an error rather than a
+  different request (#48).
 
-## Minor improvements
+## Minor improvements and bug fixes
 
+* A response cut off mid-headers or mid-body is retried, as it was under
+  httr2 (#37).
 * `set_imf_proxy()` percent-encodes the username and password, so
-  credentials containing `@`, `:`, `/` or `%` reach the proxy intact, and the
-  summary it returns no longer shows credentials embedded in `url` (#32).
-* JSON is parsed with zujson, which gives the same nested lists as jsonlite
-  did; the package no longer relies on jsonlite without declaring it (#32).
+  credentials containing `@`, `:`, `/` or `%` reach the proxy intact (#32).
+  The summary it returns never shows credentials embedded in `url` (#36),
+  and reports the port the proxy is reached on.
+* Each call opens its own connection and closes it when done, so no idle
+  connection is left open between calls (#46).
+* A JSON request answered without a content type now says
+  `content type <none>`.
+* The package no longer relies on jsonlite without declaring it (#32).
 
 # imf.data 0.2.0
 

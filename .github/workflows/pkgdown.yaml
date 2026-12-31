@@ -2,9 +2,9 @@
 # from each release. CLAUDE.md and AGENTS.md are kept off it; see
 # https://github.com/pedrobtz/r-actions#pkgdownyml--the-site-without-the-agent-instructions
 on:
+  # Main only: no pull request builds the site (maintainer, 2026-12-31).
   push:
     branches: [main]
-  pull_request:
   release:
     types: [published]
   workflow_dispatch:

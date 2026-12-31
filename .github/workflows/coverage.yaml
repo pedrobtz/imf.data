@@ -2,10 +2,8 @@
 # Tests replay cassettes, so coverage needs no network; the live API is
 # called only by live-api-smoke.yaml.
 on:
-  # No `push:`: a pull request already checks its merge with main,
-  # and the schedule checks main (r-actions README, "Pushes to main").
-  pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+  # Main only, weekly and on demand: no pull request runs coverage
+  # (maintainer, 2026-12-31).
   schedule:
     - cron: "47 5 * * 6"
   workflow_dispatch:

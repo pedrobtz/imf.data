@@ -13,7 +13,7 @@ summaries."><meta name="robots" content="noindex"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">imf.data</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.2.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.3.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,7 +60,7 @@ summaries.</p>
 <span>  port <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  username <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  password <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  auth <span class="op">=</span> <span class="va">proxy_auth_methods</span></span>
+<span>  auth <span class="op">=</span> <span class="st">"basic"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">clear_imf_proxy</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -71,7 +71,9 @@ summaries.</p>
 
 
 <dl><dt id="arg-url">url<a class="anchor" aria-label="anchor" href="#arg-url"></a></dt>
-<dd><p>Proxy URL: an <code>http://</code> URL or a bare <code>host</code> or <code>host:port</code>.</p></dd>
+<dd><p>Proxy URL: an <code>http://</code> URL or a bare <code>host</code> or <code>host:port</code>.
+Credentials in it must be percent-encoded; <code>username</code> and <code>password</code>
+need no encoding.</p></dd>
 
 
 <dt id="arg-port">port<a class="anchor" aria-label="anchor" href="#arg-port"></a></dt>
@@ -83,8 +85,10 @@ summaries.</p>
 
 
 <dt id="arg-auth">auth<a class="anchor" aria-label="anchor" href="#arg-auth"></a></dt>
-<dd><p>Proxy authentication method. Only <code>"basic"</code> is supported; the
-other methods accepted before imf.data 0.3.0 raise an error.</p></dd>
+<dd><p>Proxy authentication method. Only <code>"basic"</code> is supported. The
+other methods httr2 offered before imf.data 0.3.0 (<code>"digest"</code>, <code>"ntlm"</code>
+and others) raise an error rather than fall back to Basic, which would
+send the credentials in clear to a proxy that asked for another scheme.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -93,11 +97,15 @@ other methods accepted before imf.data 0.3.0 raise an error.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Standard proxy environment variables such as <code>HTTPS_PROXY</code>, <code>HTTP_PROXY</code>,
-and <code>NO_PROXY</code> continue to work when no package-specific proxy is set.</p>
-<p>Requests go through <a href="https://cran.r-project.org/package=zuhttp" class="external-link">zuhttp</a>,
+    <p>Requests go through <a href="https://cran.r-project.org/package=zuhttp" class="external-link">zuhttp</a>,
 which supports <code>http://</code> proxies with Basic authentication. HTTPS requests
 reach the API through the proxy's <code>CONNECT</code> tunnel.</p>
+<p>When no proxy is set here, zuhttp reads the proxy environment variables
+(<code>https_proxy</code> or <code>HTTPS_PROXY</code>, <code>all_proxy</code> or <code>ALL_PROXY</code>, and <code>no_proxy</code>
+or <code>NO_PROXY</code>). The proxy they name must be an <code>http://</code> proxy too; an
+<code>https://</code> or <code>socks5://</code> one makes every request fail. A proxy set with
+<code>set_imf_proxy()</code> takes precedence over them, and <code>NO_PROXY</code> is then not
+consulted. The macOS limitation below applies to either.</p>
     </div>
     <div class="section level2">
     <h2 id="macos">macOS<a class="anchor" aria-label="anchor" href="#macos"></a></h2>

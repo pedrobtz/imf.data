@@ -138,9 +138,9 @@ available as text by setting `format = "xml"`.
 
 ## Configure a proxy
 
-Requests automatically respect standard environment variables such as
-`HTTPS_PROXY`, `HTTP_PROXY`, and `NO_PROXY`. To configure a proxy only
-for `imf.data`, use the following. The proxy must be an `http://` proxy,
+Requests respect the standard proxy environment variables, such as
+`HTTPS_PROXY` and `NO_PROXY`. To configure a proxy only for `imf.data`,
+use the following. Either way, the proxy must be an `http://` proxy,
 with Basic authentication if it needs credentials.
 
 ``` r

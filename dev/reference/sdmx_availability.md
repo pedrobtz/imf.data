@@ -116,7 +116,7 @@ sdmx_availability("CPI", component_id = "COUNTRY")
 #> [1] "time_period_end"
 #> 
 #> $data$dataConstraints[[1]]$annotations[[3]]$title
-#> [1] "2026-12-01"
+#> [1] "2027-01-01"
 #> 
 #> $data$dataConstraints[[1]]$annotations[[3]]$type
 #> [1] "sdmx_metrics"
@@ -1204,13 +1204,13 @@ sdmx_availability("CPI", component_id = "COUNTRY")
 #> [1] "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/master/metadata-message/tools/schemas/2.0.0/sdmx-json-metadata-schema.json"
 #> 
 #> $meta$id
-#> [1] "IDREF4573"
+#> [1] "IDREF2287"
 #> 
 #> $meta$test
 #> [1] FALSE
 #> 
 #> $meta$prepared
-#> [1] "2026-12-08T10:58:14.032280982Z"
+#> [1] "2026-12-31T13:55:48.409608377Z"
 #> 
 #> $meta$contentLanguages
 #> $meta$contentLanguages[[1]]
